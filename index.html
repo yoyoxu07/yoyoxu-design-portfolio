@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoyo Xu — Graphic &amp; UI/UX Designer</title>
+<meta name="description" content="Yoyo Xu is a graphic and UI/UX designer who builds brands and products as one system — creative in idea, efficient in process, natural to use.">
+<meta property="og:title" content="Yoyo Xu — Graphic & UI/UX Designer">
+<meta property="og:description" content="Brands with personality, products that feel natural to use.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-mono-ink.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="./" aria-label="yoyo xu design — home"><img src="assets/img/logo-mono-ink.svg" alt="" width="48" height="48"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle__bars" aria-hidden="true"></span><span class="menu-toggle__label">Menu</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="btn btn--ink" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="container hero" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <span class="pill">Graphic &amp; UI/UX Designer</span>
+      <h1 id="hero-title" class="hero__title">Hi, I'm Yoyo.<br>Let's make something <span class="hero__highlight">fun</span>.</h1>
+      <p class="hero__lead">I design brands and products as one system — creative in idea, efficient in process, natural to use.</p>
+      <div class="hero__actions">
+        <a class="btn btn--lime" href="?track=graphic#work" data-pick-track="graphic">Brand &amp; Graphic work <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--peri" href="?track=ux#work" data-pick-track="ux">UI/UX case studies <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero__board-wrap" aria-hidden="true">
+      <div class="board">
+        <div><img src="assets/img/illustrations/flower.svg" alt=""></div>
+        <div></div>
+        <div><img src="assets/img/illustrations/star.svg" alt=""></div>
+        <div></div>
+        <div><img class="board__logo" src="assets/img/logo-sticker-lime.svg" alt=""></div>
+        <div><img src="assets/img/illustrations/cup.svg" alt=""></div>
+        <div><img src="assets/img/illustrations/hand.svg" alt=""></div>
+        <div></div>
+        <div><img src="assets/img/illustrations/pencil.svg" alt=""></div>
+      </div>
+      <p class="note hero__note">your move ↖</p>
+    </div>
+  </section>
+
+  <section class="ticker" aria-label="What I do">
+    <ul class="container ticker__track">
+      <li>Branding</li><li class="star-lime" aria-hidden="true">✦</li>
+      <li>Visual identity</li><li class="star-peri" aria-hidden="true">✦</li>
+      <li>UI design</li><li class="star-lime" aria-hidden="true">✦</li>
+      <li>UX research</li><li class="star-peri" aria-hidden="true">✦</li>
+      <li>Motion graphics</li><li class="star-lime" aria-hidden="true">✦</li>
+      <li>Illustration</li>
+    </ul>
+  </section>
+
+  <section id="work" class="container section" aria-labelledby="work-title">
+    <div class="work__head">
+      <h2 id="work-title">Work</h2>
+      <div class="tabs" role="tablist" aria-label="Choose a track">
+        <button type="button" role="tab" id="tab-graphic" data-track="graphic" aria-controls="panel-graphic" aria-selected="true">Brand &amp; Graphic</button>
+        <button type="button" role="tab" id="tab-ux" data-track="ux" aria-controls="panel-ux" aria-selected="false" tabindex="-1">UI/UX</button>
+      </div>
+    </div>
+
+    <div id="panel-graphic" role="tabpanel" aria-labelledby="tab-graphic" tabindex="0">
+      <p class="track-intro">Identity, illustration and motion — how each brand looks and feels.</p>
+      <div class="bento">
+        <a class="card card--feature bg-lime reveal" href="work/bingo-night-school.html">
+          <span class="placeholder">[Cover image]</span>
+          <img class="card__art" src="assets/img/illustrations/pencil.svg" alt="">
+          <div class="card__meta">
+            <span class="card__kicker">Brand · Graphic Design</span>
+            <h3 class="card__title">Bingo Night School</h3>
+            <p class="card__line">A playful brand for after-work learners.</p>
+            <span class="card__cta">View project <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <div class="bento__stack">
+          <article class="card card--stack bg-ink reveal">
+            <img class="card__art" src="assets/img/illustrations/chair.svg" alt="">
+            <span class="tag card__soon">Case study coming soon</span>
+            <div class="card__meta"><h3 class="card__title">O! Locals</h3><p class="card__line">Making retirement social, local and fun.</p></div>
+          </article>
+          <article class="card card--stack bg-peri reveal">
+            <img class="card__art" src="assets/img/illustrations/hand.svg" alt="">
+            <span class="tag card__soon">Case study coming soon</span>
+            <div class="card__meta"><h3 class="card__title">ArtBin</h3><p class="card__line">Helping emerging NFT artists get seen and understood.</p></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid-more">
+        <article class="card card--small reveal"><div class="card__thumb bg-cream"><img src="assets/img/illustrations/cup.svg" alt=""></div><div class="card__meta"><h3 class="card__title">The Base</h3><p class="card__line">A cozy farming game for stressed-out young adults.</p></div></article>
+        <article class="card card--small reveal"><div class="card__thumb bg-lime"><img src="assets/img/illustrations/vase.svg" alt=""></div><div class="card__meta"><h3 class="card__title">Boundary Crossing Collective</h3><p class="card__line">A calm, nature-inspired identity for a symposium.</p></div></article>
+        <article class="card card--small reveal"><div class="card__thumb bg-dusk"><img src="assets/img/illustrations/sparkle.svg" alt=""></div><div class="card__meta"><h3 class="card__title">Not Alone Inc.</h3><p class="card__line">Animated comfort for people who live alone.</p></div></article>
+        <article class="card card--small reveal"><div class="card__thumb bg-ink"><img src="assets/img/illustrations/flower.svg" alt=""></div><div class="card__meta"><h3 class="card__title">2025 Logo Design</h3><p class="card__line">Selected logo work from 2025.</p></div></article>
+      </div>
+    </div>
+
+    <div id="panel-ux" role="tabpanel" aria-labelledby="tab-ux" tabindex="0">
+      <p class="track-intro">Research, flows and product decisions — how each product works.</p>
+      <div class="bento">
+        <article class="card card--feature bg-peri reveal">
+          <span class="tag card__soon">Case study coming soon</span>
+          <img class="card__art" src="assets/img/illustrations/star.svg" alt="">
+          <div class="card__meta">
+            <span class="card__kicker">UX Case Study · Mobile UI · Redesign</span>
+            <h3 class="card__title">BetterSleep</h3>
+            <p class="card__line">Making a sleep app's homepage easier to explore.</p>
+          </div>
+        </article>
+        <div class="bento__stack">
+          <article class="card card--stack bg-ink reveal">
+            <img class="card__art" src="assets/img/illustrations/hand.svg" alt="" style="filter: invert(1)">
+            <span class="tag card__soon">Case study coming soon</span>
+            <div class="card__meta"><h3 class="card__title">ArtBin</h3><p class="card__line">Helping emerging NFT artists get seen and understood.</p></div>
+          </article>
+          <article class="card card--stack bg-lime reveal">
+            <img class="card__art" src="assets/img/illustrations/chair.svg" alt="">
+            <span class="tag card__soon">Case study coming soon</span>
+            <div class="card__meta"><h3 class="card__title">O! Locals</h3><p class="card__line">Making retirement social, local and fun.</p></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid-more">
+        <article class="card card--small reveal"><div class="card__thumb bg-cream"><img src="assets/img/illustrations/cup.svg" alt=""></div><div class="card__meta"><h3 class="card__title">The Base</h3><p class="card__line">A cozy farming game for stressed-out young adults.</p></div></article>
+        <article class="card card--small reveal"><div class="card__thumb bg-peri"><img src="assets/img/illustrations/vase.svg" alt=""></div><div class="card__meta"><h3 class="card__title">BRelief</h3><p class="card__line">A fidget bracelet that helps people break BFRB habits.</p></div></article>
+        <article class="card card--small reveal"><div class="card__thumb bg-ink"><img src="assets/img/illustrations/sparkle.svg" alt=""></div><div class="card__meta"><h3 class="card__title">The Horror Behind Films</h3><p class="card__line">The real stories behind famous crime films.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-label="What I value">
+    <div class="values reveal">
+      <div class="value"><img src="assets/img/illustrations/flower.svg" alt=""><h3>Creative</h3><p>Playful concepts and illustration that make a brand memorable.</p></div>
+      <div class="value"><img src="assets/img/illustrations/pencil.svg" alt=""><h3>Efficient</h3><p>Clear process and reusable design systems that get to the point.</p></div>
+      <div class="value"><img src="assets/img/illustrations/vase.svg" alt=""><h3>Natural</h3><p>Interfaces that feel intuitive, visuals that feel warm and human.</p></div>
+    </div>
+  </section>
+
+  <section id="about" class="container section about" aria-labelledby="about-title">
+    <div class="about__photo bg-peri reveal">
+      <span class="placeholder">[Your photo]</span>
+      <img class="about__sticker" src="assets/img/logo-sticker-lime.svg" alt="">
+    </div>
+    <div class="about__text">
+      <h2 id="about-title">About me</h2>
+      <p>I studied Communication Design at Parsons School of Design, then spent three years designing brands and visuals in New York City. Today I design identities, interfaces and motion, and I treat them as one system: the brand you see should feel like the product you use.</p>
+      <p>I'm now doing a master's in Digital Transformation and Innovation at the University of Ottawa.</p>
+      <dl class="facts">
+        <div><dt class="label">Education</dt><dd>BFA, Parsons · MA, uOttawa</dd></div>
+        <div><dt class="label">Experience</dt><dd>3 years in NYC</dd></div>
+        <div><dt class="label">Tools</dt><dd>[Figma, Illustrator, After Effects…]</dd></div>
+      </dl>
+      <a class="btn btn--outline" href="assets/Yoyo-Xu-Resume.pdf" download data-needs-file>Download resume <span aria-hidden="true">↓</span><span class="visually-hidden">(PDF)</span></a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer on-dark">
+  <div class="container site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__cta">
+        <h2>Hiring, or have a project in mind? Let's talk.</h2>
+        <div class="site-footer__actions">
+          <a class="btn btn--lime" href="mailto:irenexu07@gmail.com">irenexu07@gmail.com</a>
+          <a class="btn btn--outline-light" href="https://www.linkedin.com/in/xu-you-11b284118/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
+          <button class="copy-btn" type="button" data-copy="irenexu07@gmail.com">Copy email</button>
+        </div>
+      </div>
+      <img class="site-footer__art" src="assets/img/illustrations/star.svg" alt="">
+    </div>
+    <p class="site-footer__legal">© <span data-year>2026</span> Yoyo Xu (You Xu 徐悠). All rights reserved.</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
