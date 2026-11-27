@@ -79,9 +79,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
-.btn--lime { background: var(--lime); }
-.btn--lime:hover { background: #a9cc4b; }
-.btn--peri { background: var(--periwinkle); }
+.btn--lime { background: var(--lime); color: var(--ink); }
+.btn--lime:hover { background: #a9cc4b; color: var(--ink); }
+.btn--peri { background: var(--periwinkle); color: var(--ink); }
 .btn--peri:hover { background: #93aaf0; }
 .btn--ink { background: var(--ink); color: var(--cream); }
 .btn--ink:hover { background: #33362a; }
