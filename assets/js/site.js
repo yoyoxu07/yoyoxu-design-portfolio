@@ -84,15 +84,20 @@
     if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
   }
 
-  /* ---------- First visit: the page fills with green like water, then the screen lifts away ---------- */
+  /* ---------- First visit: the page fills with green like water from the bottom, the logo turns periwinkle, then the screen lifts away ---------- */
   function yxIntroFill(el) {
     var back = el.querySelector('.yi-w2'), front = el.querySelector('.yi-w1');
     var num = el.querySelector('.yi-num'), note = el.querySelector('.yi-note');
+    var logo = el.querySelector('.yi-logo'), fillImg = logo.querySelector('.yi-fill');
     return {
       set: function (p) {
-        var H = el.clientHeight + 40, n = Math.round(p * 100);
+        var h = el.clientHeight, H = h + 40, n = Math.round(p * 100);
         front.style.height = (p * H) + 'px';
         back.style.height = (Math.min(1, p * 1.06 + 0.01) * H) + 'px';
+        // the logo fills with periwinkle from the bottom as the water passes it
+        var r = logo.getBoundingClientRect(), surface = h - p * H;
+        var covered = Math.max(0, Math.min(1, (r.bottom - surface) / r.height));
+        fillImg.style.clipPath = 'inset(' + ((1 - covered) * 100) + '% 0 0 0)';
         num.textContent = n + '%';
         if (n >= 100) note.textContent = 'ready!';
       }

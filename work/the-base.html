@@ -68,14 +68,16 @@ html.yx-intro:not(.yx-intro-out) body>div:not(#yx-intro)>*{animation-play-state:
 html.yx-intro-out #yx-intro{animation:yi-out .8s cubic-bezier(.7,0,.25,1) forwards}
 @keyframes yi-out{to{transform:translateY(-100%)}}
 @keyframes yi-safe{to{visibility:hidden}}
-.yi-w{position:absolute;left:0;right:0;top:0;height:0;background:#B9DA5F}
-.yi-w::after{content:'';position:absolute;left:0;right:0;top:100%;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H600 V12 Q450,40 300,12 T0,12 Z' fill='%23B9DA5F'/%3E%3C/svg%3E") repeat-x;background-size:600px 36px;animation:yi-wave 1.6s linear infinite}
+.yi-w{position:absolute;left:0;right:0;bottom:0;height:0;background:#B9DA5F}
+.yi-w::after{content:'';position:absolute;left:0;right:0;bottom:100%;height:36px;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H600 V12 Q450,40 300,12 T0,12 Z' fill='%23B9DA5F'/%3E%3C/svg%3E") repeat-x;background-size:600px 36px;animation:yi-wave 1.6s linear infinite}
 .yi-w2{background:#D4E8A4;transition:none}
 .yi-w2::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H600 V12 Q450,40 300,12 T0,12 Z' fill='%23D4E8A4'/%3E%3C/svg%3E") repeat-x;background-size:600px 36px;animation-duration:2.4s;animation-direction:reverse}
 @keyframes yi-wave{to{background-position-x:-600px}}
 .yi-box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none}
-.yi-logo{width:76px;height:76px;display:block;animation:yi-logo .6s cubic-bezier(.2,.9,.3,1.4) both}
-@keyframes yi-logo{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
+.yi-logo{position:relative;width:116px;aspect-ratio:257/261;animation:yi-logo .6s ease both}
+.yi-logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yi-logo .yi-fill{clip-path:inset(100% 0 0 0)}
+@keyframes yi-logo{from{opacity:0}}
 .yi-num{font-family:'Allo','Nunito',sans-serif;font-weight:800;font-size:34px;line-height:1;color:#202217;min-width:3ch;text-align:center}
 .yi-note{margin:0;font-family:'Gochi Hand',cursive;font-size:22px;color:#202217;transform:rotate(-3deg);opacity:.75}
 @media (prefers-reduced-motion: reduce){.yi-w::after{animation:none}.yi-logo{animation:none}}
@@ -85,7 +87,7 @@ html.yx-intro-out #yx-intro{animation:yi-out .8s cubic-bezier(.7,0,.25,1) forwar
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div id="yx-intro" role="status" aria-label="Loading"><div class="yi-w yi-w2"></div><div class="yi-w yi-w1"></div><div class="yi-box"><img class="yi-logo" src="../assets/img/logo-mono-ink.svg" alt=""><span class="yi-num">0%</span><p class="yi-note">pouring in the colour…</p></div></div>
+<div id="yx-intro" role="status" aria-label="Loading"><div class="yi-w yi-w2"></div><div class="yi-w yi-w1"></div><div class="yi-box"><div class="yi-logo"><img src="../assets/img/logo-outline.svg" alt=""><img class="yi-fill" src="../assets/img/logo-fill.svg" alt=""></div><span class="yi-num">0%</span><p class="yi-note">pouring in the colour…</p></div></div>
 <div style="background: #FDFAF1; color: #202217; font-family: 'Nunito', system-ui, sans-serif">
 
 <header class="wrap">
