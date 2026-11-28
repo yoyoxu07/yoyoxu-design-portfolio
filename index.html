@@ -5,190 +5,231 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yoyo Xu — Graphic &amp; UI/UX Designer</title>
 <meta name="description" content="Yoyo Xu is a graphic and UI/UX designer who builds brands and products as one system — creative in idea, efficient in process, natural to use.">
-<meta property="og:title" content="Yoyo Xu — Graphic & UI/UX Designer">
-<meta property="og:description" content="Brands with personality, products that feel natural to use.">
+<meta property="og:title" content="Yoyo Xu — Graphic &amp; UI/UX Designer">
+<meta property="og:description" content="Yoyo Xu is a graphic and UI/UX designer who builds brands and products as one system — creative in idea, efficient in process, natural to use.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/main.js" defer></script>
+<style>
+body{margin:0;background:#FDFAF1}
+html,body,*,*::before,*::after{cursor:url(assets/img/cursor.png) 9 3,auto !important}
+::selection{background:#A5B9F4;color:#202217}
+.tgb{all:unset;padding:10px 18px;border-radius:999px;font:700 15px 'Nunito',sans-serif;color:#202217;transition:background-color .2s}.tgb:hover{background:#F3EFE2}.tgb.on,.tgb.on:hover{background:#B9DA5F}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}a:focus-visible,button:focus-visible{outline:3px solid #5970B0;outline-offset:2px}
+a{color:#202217;text-decoration:none}a:hover{color:#667930}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:content-box}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.yx-marquee{animation:yx-m 32s linear infinite}section:hover>.yx-marquee{animation-play-state:paused}@keyframes yx-m{to{transform:translateX(-50%)}}
+.wig .w{display:inline-block;transform-origin:50% 80%}.wig:hover .w{animation:wig .6s ease-in-out}.wig .w:nth-child(2n){animation-delay:.06s}.wig .w:nth-child(3n){animation-delay:.12s}
+@keyframes wig{25%{transform:rotate(-6deg) translateY(-6px)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg) translateY(-2px)}}
+.fun{position:relative;display:inline-block;transition:background-color .3s,transform .35s cubic-bezier(.2,.9,.3,1.4)}.fun:hover{background-color:#A5B9F4 !important;transform:rotate(-5deg) scale(1.08)}
+.fun .l{display:inline-block}.fun:hover .l{animation:hop .5s ease}.fun .l:nth-child(2){animation-delay:.08s}.fun .l:nth-child(3){animation-delay:.16s}@keyframes hop{40%{transform:translateY(-22px) rotate(-8deg)}70%{transform:translateY(4px)}}
+.fun .b{position:absolute;left:50%;top:50%;width:52px;height:52px;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.2);transition:transform .5s cubic-bezier(.2,.9,.3,1.4),opacity .25s}
+.fun:hover .b{opacity:1}.fun:hover .b1{transform:translate(-190%,-150%) rotate(-25deg)}.fun:hover .b2{transform:translate(110%,-170%) rotate(20deg)}.fun:hover .b3{transform:translate(160%,40%) rotate(35deg)}.fun:hover .b4{transform:translate(-210%,50%) rotate(-15deg)}
+.cd{background:#F3EFE2;border-radius:28px;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;min-width:0;transition:background-color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}.cd:hover{background:var(--hov);transform:translateY(-4px)}
+.cd .pic{flex:1 1 auto;min-height:0;border-radius:20px;overflow:hidden;position:relative}.cd .pic img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.cd:hover .pic img{transform:scale(1.05)}
+.fr{display:block;background:#F3EFE2;border-radius:24px;padding:10px;box-sizing:border-box;min-width:0;transition:background-color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}.fr .in{border-radius:16px;overflow:hidden;height:100%;position:relative}.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pv:hover,.pv:hover *,.cd[style*="#A5B9F4"]:hover,.cd[style*="#A5B9F4"]:hover *,.fun:hover .l{color:#5970B0 !important}
+.cd .txt{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 8px 6px}.cd .arr{font-size:22px;font-weight:700;transition:transform .3s}.cd:hover .arr{transform:translateX(6px)}
+.ttt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));aspect-ratio:1/1;width:100%}
+.ttt .c{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;transition:background-color .25s}
+.ttt .c img{transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .25s}
+.ttt .c:hover{background:#F3EFE2}.ttt .c:hover img{transform:scale(1.12) rotate(-8deg)}
+.ttt .c.open img{opacity:0}.ttt .c.open:hover img{opacity:.35;transform:scale(1) rotate(0)}
+.ttt .c.taken:hover{background:transparent}.ttt .c.taken:hover img{transform:none}
+.ttt .c.pop img{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+.ttt .c.win{background:#B9DA5F !important}.ttt .c.lose{background:#A5B9F4 !important}
+.ttt .c:focus-visible{outline:3px solid #5970B0;outline-offset:-6px}
+.tttbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;min-height:44px}
+.tttbar .note{font-family:'Gochi Hand',cursive;font-size:24px;color:#667930;transform:rotate(-3deg)}
+.tttbar .again{all:unset;padding:10px 18px;border:2px solid #202217;border-radius:999px;font:700 14px 'Nunito',sans-serif;transition:background-color .2s}.tttbar .again:hover{background:#B9DA5F}
+@media (max-width:1199px){.tttw{max-width:440px;justify-self:center;width:100%;margin-top:24px}.g>.fr{grid-row:auto !important;height:auto !important;aspect-ratio:4/3}.g>.fr.tall{aspect-ratio:3/4}.pg{grid-template-rows:none !important}}
+@media (max-width:1199px){.pj{padding-top:56px !important;padding-bottom:56px !important}.pj>.g{row-gap:20px !important}}
+@media (max-width:767px){#work{padding-top:72px !important}.pj{padding-top:40px !important;padding-bottom:40px !important}.tttw{max-width:300px}.g>.fr.tall{aspect-ratio:4/3}.pg>.fr.t4,.g>.fr.tall~.fr.tall{grid-column:span 2 !important;aspect-ratio:1/1}}
+@media (prefers-reduced-motion: reduce){.ttt .c img,.ttt .c.pop img{transition:none;animation:none}}
+@media (prefers-reduced-motion: reduce){.yx-marquee,.wig:hover .w,.fun:hover .l{animation:none}.fun .b,.cd,.cd .pic img,.fr,.fr img{transition:none}}
+@media (max-width:1199px){.g{grid-template-columns:repeat(8,minmax(0,1fr))}.g>.t8{grid-column:1/-1 !important}.g>.t4{grid-column:span 4 !important;grid-row:auto !important}.g>.rule{border-left:0 !important;padding-left:0 !important;border-top:5px solid #202217}}
+@media (max-width:767px){.wrap{padding:0 20px}.g{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}.g>*{grid-column:1/-1 !important;grid-row:auto !important}}
+</style>
+<style>[hidden]{display:none !important}html,body{overflow-x:clip}</style>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<div style="background: #FDFAF1; color: #202217; font-family: 'Nunito', system-ui, sans-serif">
 
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a class="site-header__logo" href="./" aria-label="yoyo xu design — home"><img src="assets/img/logo-mono-ink.svg" alt="" width="48" height="48"></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-toggle__bars" aria-hidden="true"></span><span class="menu-toggle__label">Menu</span></button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a class="btn btn--ink" href="#contact">Get in touch</a>
-    </nav>
-  </div>
+<header class="wrap">
+<div class="g" style="min-height: 80px; align-items: center">
+<a href="./" aria-label="yoyo xu design home" style="grid-column: 1 / 3"><img src="assets/img/logo-mono-ink.svg" alt="" style="width: 48px; height: 48px; display: block"></a>
+<nav style="grid-column: 7 / 13; justify-self: end; display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
+<a href="work/" style="padding: 12px 14px; font-size: 15px; font-weight: 700">Work</a>
+<a href="#about" style="padding: 12px 14px; font-size: 15px; font-weight: 700">About</a>
+<a href="#contact" style="margin-left: 8px; padding: 12px 20px; background: #202217; color: #FDFAF1; border-radius: 999px; font-size: 15px; font-weight: 700">Get in touch</a>
+</nav>
+</div>
 </header>
 
-<main id="main">
-  <section class="container hero" aria-labelledby="hero-title">
-    <div class="hero__text">
-      <span class="pill">Graphic &amp; UI/UX Designer</span>
-      <h1 id="hero-title" class="hero__title">Hi, I'm Yoyo.<br>Let's make something <span class="hero__highlight">fun</span>.</h1>
-      <p class="hero__lead">I design brands and products as one system — creative in idea, efficient in process, natural to use.</p>
-      <div class="hero__actions">
-        <a class="btn btn--lime" href="?track=graphic#work" data-pick-track="graphic">Brand &amp; Graphic work <span aria-hidden="true">↓</span></a>
-        <a class="btn btn--peri" href="?track=ux#work" data-pick-track="ux">UI/UX case studies <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-    <div class="hero__board-wrap" aria-hidden="true">
-      <div class="board">
-        <div><img src="assets/img/illustrations/flower.svg" alt=""></div>
-        <div></div>
-        <div><img src="assets/img/illustrations/star.svg" alt=""></div>
-        <div></div>
-        <div><img class="board__logo" src="assets/img/logo-sticker-lime.svg" alt=""></div>
-        <div><img src="assets/img/illustrations/cup.svg" alt=""></div>
-        <div><img src="assets/img/illustrations/hand.svg" alt=""></div>
-        <div></div>
-        <div><img src="assets/img/illustrations/pencil.svg" alt=""></div>
-      </div>
-      <p class="note hero__note">your move ↖</p>
-    </div>
-  </section>
+<section class="wrap" style="padding-top: 48px; padding-bottom: 120px">
+<div class="g" style="align-items: center; row-gap: 48px">
+<div class="t8" style="grid-column: 1 / 7; display: flex; flex-direction: column; align-items: flex-start; gap: 32px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1.5px solid #202217; border-radius: 999px; padding: 6px 14px">Graphic &amp; UI/UX Designer</span>
+<h1 class="wig" style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: clamp(56px, 7vw, 104px); line-height: 0.98; letter-spacing: -0.01em"><span class="w">Hi,</span> <span class="w">I'm</span> <span class="w">Yoyo.</span><br><span class="w">Let's</span> <span class="w">make</span> <span class="w">something</span> <span class="fun" style="background: #B9DA5F; border-radius: 20px; padding: 0 14px"><span class="l">f</span><span class="l">u</span><span class="l">n</span><img class="b b1" src="assets/img/illustrations/star.svg" alt=""><img class="b b2" src="assets/img/illustrations/flower.svg" alt=""><img class="b b3" src="assets/img/illustrations/star-periwinkle.svg" alt=""><img class="b b4" src="assets/img/illustrations/chair.svg" alt=""></span>.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55">I design brands and products as one system — creative in idea, efficient in process, natural to use.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#work" data-pick="brand" style="padding: 16px 26px; background: #B9DA5F; border-radius: 999px; font-size: 16px; font-weight: 700">Brand &amp; Graphic work ↓</a>
+<a href="#work" class="pv" data-pick="ux" style="padding: 16px 26px; background: #A5B9F4; border-radius: 999px; font-size: 16px; font-weight: 700">UI/UX case studies ↓</a>
+</div>
+</div>
+<div class="t8 tttw" style="grid-column: 8 / 13; position: relative">
+<div class="ttt" role="group" aria-label="Tic-tac-toe: you are the flower, Yoyo is the star">
+<button data-i="0" type="button" class="c" style="border-right: 5px solid #202217;border-bottom: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 78%; height: auto;"></button>
+<button data-i="1" type="button" class="c open" style="border-right: 5px solid #202217;border-bottom: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 70%; height: auto;"></button>
+<button data-i="2" type="button" class="c" style="border-bottom: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/star.svg" alt="" style="width: 72%; height: auto;"></button>
+<button data-i="3" type="button" class="c open" style="border-right: 5px solid #202217;border-bottom: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 70%; height: auto;"></button>
+<button data-i="4" type="button" class="c" style="border-right: 5px solid #202217;border-bottom: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/logo-sticker-lime.svg" alt="" style="width: 92%; height: auto; transform: rotate(-6deg)"></button>
+<button data-i="5" type="button" class="c" style="border-bottom: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/chair.svg" alt="" style="width: 72%; height: auto;"></button>
+<button data-i="6" type="button" class="c" style="border-right: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/hand.svg" alt="" style="width: 78%; height: auto;"></button>
+<button data-i="7" type="button" class="c open" style="border-right: 5px solid #202217;" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 70%; height: auto;"></button>
+<button data-i="8" type="button" class="c" style="" aria-label="Start a game here"><img src="assets/img/illustrations/vase.svg" alt="" style="width: 86%; height: auto;"></button>
+</div>
+<div class="tttbar" aria-live="polite"><span class="note" id="ttt-msg">your move — tap a square ↖</span><button type="button" class="again" id="ttt-again" style="visibility: hidden">Play again ↻</button></div>
+</div>
+</div>
+</section>
 
-  <section class="ticker" aria-label="What I do">
-    <ul class="container ticker__track">
-      <li>Branding</li><li class="star-lime" aria-hidden="true">✦</li>
-      <li>Visual identity</li><li class="star-peri" aria-hidden="true">✦</li>
-      <li>UI design</li><li class="star-lime" aria-hidden="true">✦</li>
-      <li>UX research</li><li class="star-peri" aria-hidden="true">✦</li>
-      <li>Motion graphics</li><li class="star-lime" aria-hidden="true">✦</li>
-      <li>Illustration</li>
-    </ul>
-  </section>
+<section aria-label="What I do" style="background: #202217; color: #FDFAF1; overflow: hidden">
+<div class="yx-marquee" style="display: flex; width: max-content; padding: 22px 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 28px; white-space: nowrap">
+<div style="display: flex; gap: 28px; padding-right: 28px"><span>Branding</span><span style="color: #B9DA5F">✦</span><span>Visual identity</span><span style="color: #A5B9F4">✦</span><span>UI design</span><span style="color: #B9DA5F">✦</span><span>UX research</span><span style="color: #A5B9F4">✦</span><span>Motion graphics</span><span style="color: #B9DA5F">✦</span><span>Illustration</span><span style="color: #A5B9F4">✦</span></div>
+<div aria-hidden="true" style="display: flex; gap: 28px; padding-right: 28px"><span>Branding</span><span style="color: #B9DA5F">✦</span><span>Visual identity</span><span style="color: #A5B9F4">✦</span><span>UI design</span><span style="color: #B9DA5F">✦</span><span>UX research</span><span style="color: #A5B9F4">✦</span><span>Motion graphics</span><span style="color: #B9DA5F">✦</span><span>Illustration</span><span style="color: #A5B9F4">✦</span></div>
+</div>
+</section>
 
-  <section id="work" class="container section" aria-labelledby="work-title">
-    <div class="work__head">
-      <h2 id="work-title">Work</h2>
-      <div class="tabs" role="tablist" aria-label="Choose a track">
-        <button type="button" role="tab" id="tab-graphic" data-track="graphic" aria-controls="panel-graphic" aria-selected="true">Brand &amp; Graphic</button>
-        <button type="button" role="tab" id="tab-ux" data-track="ux" aria-controls="panel-ux" aria-selected="false" tabindex="-1">UI/UX</button>
-      </div>
-    </div>
+<section id="work" class="wrap" style="padding-top: 120px">
+<div class="g">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 64px); line-height: 1"><span class="w">Selected</span> <span class="w">work</span></h2>
+<p style="margin: 0; font-size: 17px; color: #6B6D5F">Three projects, told in full. More in the archive.</p>
+</div>
+<div role="group" aria-label="Choose a track" style="display: flex; gap: 4px; padding: 4px; border: 2px solid #202217; border-radius: 999px">
+<button type="button" class="tgb on" aria-pressed="true" data-pick="brand">Brand &amp; Graphic</button>
+<button type="button" class="tgb" aria-pressed="false" data-pick="ux">UI/UX</button>
+</div>
+</div>
+</div>
+</section>
 
-    <div id="panel-graphic" role="tabpanel" aria-labelledby="tab-graphic" tabindex="0">
-      <p class="track-intro">Identity, illustration and motion — how each brand looks and feels.</p>
-      <div class="bento">
-        <a class="card card--feature bg-lime reveal" href="work/bingo-night-school.html">
-          <span class="placeholder">[Cover image]</span>
-          <img class="card__art" src="assets/img/illustrations/pencil.svg" alt="">
-          <div class="card__meta">
-            <span class="card__kicker">Brand · Graphic Design</span>
-            <h3 class="card__title">Bingo Night School</h3>
-            <p class="card__line">A playful brand for after-work learners.</p>
-            <span class="card__cta">View project <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <div class="bento__stack">
-          <article class="card card--stack bg-ink reveal">
-            <img class="card__art" src="assets/img/illustrations/chair.svg" alt="">
-            <span class="tag card__soon">Case study coming soon</span>
-            <div class="card__meta"><h3 class="card__title">O! Locals</h3><p class="card__line">Making retirement social, local and fun.</p></div>
-          </article>
-          <article class="card card--stack bg-peri reveal">
-            <img class="card__art" src="assets/img/illustrations/hand.svg" alt="">
-            <span class="tag card__soon">Case study coming soon</span>
-            <div class="card__meta"><h3 class="card__title">ArtBin</h3><p class="card__line">Helping emerging NFT artists get seen and understood.</p></div>
-          </article>
-        </div>
-      </div>
-      <div class="grid-more">
-        <article class="card card--small reveal"><div class="card__thumb bg-cream"><img src="assets/img/illustrations/cup.svg" alt=""></div><div class="card__meta"><h3 class="card__title">The Base</h3><p class="card__line">A cozy farming game for stressed-out young adults.</p></div></article>
-        <article class="card card--small reveal"><div class="card__thumb bg-lime"><img src="assets/img/illustrations/vase.svg" alt=""></div><div class="card__meta"><h3 class="card__title">Boundary Crossing Collective</h3><p class="card__line">A calm, nature-inspired identity for a symposium.</p></div></article>
-        <article class="card card--small reveal"><div class="card__thumb bg-dusk"><img src="assets/img/illustrations/sparkle.svg" alt=""></div><div class="card__meta"><h3 class="card__title">Not Alone Inc.</h3><p class="card__line">Animated comfort for people who live alone.</p></div></article>
-        <article class="card card--small reveal"><div class="card__thumb bg-ink"><img src="assets/img/illustrations/flower.svg" alt=""></div><div class="card__meta"><h3 class="card__title">2025 Logo Design</h3><p class="card__line">Selected logo work from 2025.</p></div></article>
-      </div>
-    </div>
+<div data-track="brand">
+<article aria-label="Bingo Night School" class="wrap pj" style="padding-top: 64px; padding-bottom: 96px">
+<div class="g pg" style="row-gap: 32px; grid-template-rows: auto auto 272px 272px">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: flex-start; gap: 16px; font-size: 14px; font-weight: 700"><span style="color: #202217">Brand · Graphic Design</span></div><h3 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; color: #202217"><span class="w">Bingo</span> <span class="w">Night</span> <span class="w">School</span></h3><div class="t8" style="grid-column: 9 / 13; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #202217">A playful brand and mascot duo for a Shanghai night school that makes after-work learning feel social and fun.</p><a href="work/bingo-night-school.html" class="" style="padding: 14px 24px; background: #B9DA5F; color: #202217; border-radius: 999px; font-size: 16px; font-weight: 700">View project →</a></div>
+<div class="fr t8" style="grid-column: 1 / 9; grid-row: 3 / 5;"><div class="in"><img src="assets/img/covers/bingo-night-school.jpg" alt="Bingo Night School posters" style="object-position: 50% 50%"></div></div>
+<div class="fr t4" style="grid-column: 9 / 13; grid-row: 3;"><div class="in"><img src="assets/img/covers/bingo-night-school.jpg" alt="" style="object-position: 18% 30%"></div></div>
+<div class="fr t4" style="grid-column: 9 / 13; grid-row: 4;"><div class="in"><img src="assets/img/covers/bingo-night-school.jpg" alt="" style="object-position: 85% 70%"></div></div>
+</div>
+</article>
 
-    <div id="panel-ux" role="tabpanel" aria-labelledby="tab-ux" tabindex="0">
-      <p class="track-intro">Research, flows and product decisions — how each product works.</p>
-      <div class="bento">
-        <article class="card card--feature bg-peri reveal">
-          <span class="tag card__soon">Case study coming soon</span>
-          <img class="card__art" src="assets/img/illustrations/star.svg" alt="">
-          <div class="card__meta">
-            <span class="card__kicker">UX Case Study · Mobile UI · Redesign</span>
-            <h3 class="card__title">BetterSleep</h3>
-            <p class="card__line">Making a sleep app's homepage easier to explore.</p>
-          </div>
-        </article>
-        <div class="bento__stack">
-          <article class="card card--stack bg-ink reveal">
-            <img class="card__art" src="assets/img/illustrations/hand.svg" alt="" style="filter: invert(1)">
-            <span class="tag card__soon">Case study coming soon</span>
-            <div class="card__meta"><h3 class="card__title">ArtBin</h3><p class="card__line">Helping emerging NFT artists get seen and understood.</p></div>
-          </article>
-          <article class="card card--stack bg-lime reveal">
-            <img class="card__art" src="assets/img/illustrations/chair.svg" alt="">
-            <span class="tag card__soon">Case study coming soon</span>
-            <div class="card__meta"><h3 class="card__title">O! Locals</h3><p class="card__line">Making retirement social, local and fun.</p></div>
-          </article>
-        </div>
-      </div>
-      <div class="grid-more">
-        <article class="card card--small reveal"><div class="card__thumb bg-cream"><img src="assets/img/illustrations/cup.svg" alt=""></div><div class="card__meta"><h3 class="card__title">The Base</h3><p class="card__line">A cozy farming game for stressed-out young adults.</p></div></article>
-        <article class="card card--small reveal"><div class="card__thumb bg-peri"><img src="assets/img/illustrations/vase.svg" alt=""></div><div class="card__meta"><h3 class="card__title">BRelief</h3><p class="card__line">A fidget bracelet that helps people break BFRB habits.</p></div></article>
-        <article class="card card--small reveal"><div class="card__thumb bg-ink"><img src="assets/img/illustrations/sparkle.svg" alt=""></div><div class="card__meta"><h3 class="card__title">The Horror Behind Films</h3><p class="card__line">The real stories behind famous crime films.</p></div></article>
-      </div>
-    </div>
-  </section>
+<article aria-label="O! Locals" style="background: #202217">
+<div class="wrap pj" style="padding-top: 96px; padding-bottom: 96px">
+<div class="g" style="row-gap: 32px">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: flex-start; gap: 16px; font-size: 14px; font-weight: 700"><span style="color: #FDFAF1">Brand · UI/UX · Motion Graphics</span></div><h3 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; color: #FDFAF1"><span class="w">O!</span> <span class="w">Locals</span></h3><div class="t8" style="grid-column: 9 / 13; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #FDFAF1">A hobby-based social app that helps retirees find local activities and new friends.</p><a href="#work" class="pv" style="padding: 14px 24px; background: #A5B9F4; color: #202217; border-radius: 999px; font-size: 16px; font-weight: 700">View project →</a></div>
+<div class="fr t4 tall" style="grid-column: 1 / 5; grid-row: 3; height: 520px;"><div class="in"><img src="assets/img/covers/o-locals.jpg" alt="O! Locals app on a phone" style="object-position: 50% 40%"></div></div>
+<div class="fr t4 tall" style="grid-column: 5 / 9; grid-row: 3; height: 520px;"><div class="in"><img src="assets/img/covers/o-locals.jpg" alt="" style="object-position: 50% 25%"></div></div>
+<div class="fr t4 tall" style="grid-column: 9 / 13; grid-row: 3; height: 520px;"><div class="in"><img src="assets/img/covers/o-locals.jpg" alt="" style="object-position: 85% 15%"></div></div>
+</div>
+</div>
+</article>
 
-  <section class="container section" aria-label="What I value">
-    <div class="values reveal">
-      <div class="value"><img src="assets/img/illustrations/flower.svg" alt=""><h3>Creative</h3><p>Playful concepts and illustration that make a brand memorable.</p></div>
-      <div class="value"><img src="assets/img/illustrations/pencil.svg" alt=""><h3>Efficient</h3><p>Clear process and reusable design systems that get to the point.</p></div>
-      <div class="value"><img src="assets/img/illustrations/vase.svg" alt=""><h3>Natural</h3><p>Interfaces that feel intuitive, visuals that feel warm and human.</p></div>
-    </div>
-  </section>
+<article class="wrap pj" aria-label="ArtBin" style="padding-top: 96px; padding-bottom: 96px">
+<div class="g pg" style="row-gap: 32px; grid-template-rows: auto auto 272px 272px">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: flex-start; gap: 16px; font-size: 14px; font-weight: 700"><span style="color: #202217">Brand · UI/UX</span></div><h3 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; color: #202217"><span class="w">ArtBin</span></h3><div class="t8" style="grid-column: 9 / 13; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #202217">An NFT art community that helps emerging artists explain their work and reach new collectors.</p><a href="#work" class="pv" style="padding: 14px 24px; background: #A5B9F4; color: #202217; border-radius: 999px; font-size: 16px; font-weight: 700">View project →</a></div>
+<div class="fr t4" style="grid-column: 1 / 6; grid-row: 3;"><div class="in"><img src="assets/img/covers/artbin.jpg" alt="" style="object-position: 20% 30%"></div></div>
+<div class="fr t4" style="grid-column: 1 / 6; grid-row: 4;"><div class="in"><img src="assets/img/covers/artbin.jpg" alt="" style="object-position: 80% 75%"></div></div>
+<div class="fr t8" style="grid-column: 6 / 13; grid-row: 3 / 5;"><div class="in"><img src="assets/img/covers/artbin.jpg" alt="ArtBin gallery screens" style="object-position: 50% 50%"></div></div>
+</div>
+</article>
+</div>
+<div data-track="ux" hidden>
+<article aria-label="O! Locals" class="wrap pj" style="padding-top: 64px; padding-bottom: 96px">
+<div class="g pg" style="row-gap: 32px; grid-template-rows: auto auto 272px 272px">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: flex-start; gap: 16px; font-size: 14px; font-weight: 700"><span style="color: #202217">UI/UX · Research</span></div><h3 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; color: #202217"><span class="w">O!</span> <span class="w">Locals</span></h3><div class="t8" style="grid-column: 9 / 13; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #202217">A hobby-based social app for retirees — from interviews and personas to a tested prototype that makes finding local activities easy.</p><a href="#work" class="" style="padding: 14px 24px; background: #B9DA5F; color: #202217; border-radius: 999px; font-size: 16px; font-weight: 700">View project →</a></div>
+<div class="fr t8" style="grid-column: 1 / 9; grid-row: 3 / 5;"><div class="in"><img src="assets/img/covers/o-locals.jpg" alt="O! Locals app screens" style="object-position: 50% 50%"></div></div>
+<div class="fr t4" style="grid-column: 9 / 13; grid-row: 3;"><div class="in"><img src="assets/img/covers/o-locals.jpg" alt="" style="object-position: 50% 20%"></div></div>
+<div class="fr t4" style="grid-column: 9 / 13; grid-row: 4;"><div class="in"><img src="assets/img/covers/o-locals.jpg" alt="" style="object-position: 85% 15%"></div></div>
+</div>
+</article>
 
-  <section id="about" class="container section about" aria-labelledby="about-title">
-    <div class="about__photo bg-peri reveal">
-      <span class="placeholder">[Your photo]</span>
-      <img class="about__sticker" src="assets/img/logo-sticker-lime.svg" alt="">
-    </div>
-    <div class="about__text">
-      <h2 id="about-title">About me</h2>
-      <p>I studied Communication Design at Parsons School of Design, then spent three years designing brands and visuals in New York City. Today I design identities, interfaces and motion, and I treat them as one system: the brand you see should feel like the product you use.</p>
-      <p>I'm now doing a master's in Digital Transformation and Innovation at the University of Ottawa.</p>
-      <dl class="facts">
-        <div><dt class="label">Education</dt><dd>BFA, Parsons · MA, uOttawa</dd></div>
-        <div><dt class="label">Experience</dt><dd>3 years in NYC</dd></div>
-        <div><dt class="label">Tools</dt><dd>[Figma, Illustrator, After Effects…]</dd></div>
-      </dl>
-      <a class="btn btn--outline" href="assets/Yoyo-Xu-Resume.pdf" download data-needs-file>Download resume <span aria-hidden="true">↓</span><span class="visually-hidden">(PDF)</span></a>
-    </div>
-  </section>
-</main>
+<article aria-label="ArtBin" style="background: #202217">
+<div class="wrap pj" style="padding-top: 96px; padding-bottom: 96px">
+<div class="g" style="row-gap: 32px">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: flex-start; gap: 16px; font-size: 14px; font-weight: 700"><span style="color: #FDFAF1">UI/UX · Web</span></div><h3 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; color: #FDFAF1"><span class="w">ArtBin</span></h3><div class="t8" style="grid-column: 9 / 13; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #FDFAF1">A gallery-first website that helps emerging NFT artists explain their work and meet collectors.</p><a href="#work" class="pv" style="padding: 14px 24px; background: #A5B9F4; color: #202217; border-radius: 999px; font-size: 16px; font-weight: 700">View project →</a></div>
+<div class="fr t4 tall" style="grid-column: 1 / 5; grid-row: 3; height: 520px;"><div class="in"><img src="assets/img/covers/artbin.jpg" alt="ArtBin website screens" style="object-position: 50% 40%"></div></div>
+<div class="fr t4 tall" style="grid-column: 5 / 9; grid-row: 3; height: 520px;"><div class="in"><img src="assets/img/covers/artbin.jpg" alt="" style="object-position: 50% 25%"></div></div>
+<div class="fr t4 tall" style="grid-column: 9 / 13; grid-row: 3; height: 520px;"><div class="in"><img src="assets/img/covers/artbin.jpg" alt="" style="object-position: 85% 15%"></div></div>
+</div>
+</div>
+</article>
 
-<footer id="contact" class="site-footer on-dark">
-  <div class="container site-footer__inner">
-    <div class="site-footer__top">
-      <div class="site-footer__cta">
-        <h2>Hiring, or have a project in mind? Let's talk.</h2>
-        <div class="site-footer__actions">
-          <a class="btn btn--lime" href="mailto:irenexu07@gmail.com">irenexu07@gmail.com</a>
-          <a class="btn btn--outline-light" href="https://www.linkedin.com/in/xu-you-11b284118/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
-          <button class="copy-btn" type="button" data-copy="irenexu07@gmail.com">Copy email</button>
-        </div>
-      </div>
-      <img class="site-footer__art" src="assets/img/illustrations/star.svg" alt="">
-    </div>
-    <p class="site-footer__legal">© <span data-year>2026</span> Yoyo Xu (You Xu 徐悠). All rights reserved.</p>
-  </div>
+<article class="wrap pj" aria-label="The Base" style="padding-top: 96px; padding-bottom: 96px">
+<div class="g pg" style="row-gap: 32px; grid-template-rows: auto auto 272px 272px">
+<div class="t8" style="grid-column: 1 / 13; display: flex; justify-content: flex-start; gap: 16px; font-size: 14px; font-weight: 700"><span style="color: #202217">UI/UX · Game UI</span></div><h3 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 104px); line-height: 0.95; color: #202217"><span class="w">The</span> <span class="w">Base</span></h3><div class="t8" style="grid-column: 9 / 13; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #202217">A cozy AR farming game for stressed-out young adults — game UI, AR gameplay and a calmer daily routine.</p><a href="#work" class="pv" style="padding: 14px 24px; background: #A5B9F4; color: #202217; border-radius: 999px; font-size: 16px; font-weight: 700">View project →</a></div>
+<div class="fr t4" style="grid-column: 1 / 6; grid-row: 3;"><div class="in" style="background: #A5B9F4"><img src="assets/img/illustrations/cup.svg" alt="" style="object-fit: contain; padding: 22%; box-sizing: border-box"></div></div>
+<div class="fr t4" style="grid-column: 1 / 6; grid-row: 4;"><div class="in" style="background: #B9DA5F"><img src="assets/img/illustrations/pencil.svg" alt="" style="object-fit: contain; padding: 22%; box-sizing: border-box"></div></div>
+<div class="fr t8" style="grid-column: 6 / 13; grid-row: 3 / 5;"><div class="in" style="background: #202217"><img src="assets/img/illustrations/star-periwinkle.svg" alt="" style="object-fit: contain; padding: 22%; box-sizing: border-box"></div></div>
+</div>
+</article>
+</div>
+
+<div class="wrap" style="display: flex; justify-content: center; padding-top: 24px">
+<a href="work/" style="padding: 18px 36px; background: #202217; color: #FDFAF1; border-radius: 999px; font-size: 18px; font-weight: 700">View more work →</a>
+</div>
+
+<section aria-label="Values" class="wrap" style="padding-top: 120px">
+<div class="g" style="border-top: 5px solid #202217">
+<div class="t8" style="grid-column: 1 / 5; padding: 40px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 72px; height: 72px"><h3 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 40px; background: #B9DA5F; color: #202217; border-radius: 16px; padding: 2px 14px"><span class="w">Creative</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.6">Playful concepts and illustration that make a brand memorable.</p></div>
+<div class="t8 rule" style="grid-column: 5 / 9; padding: 40px 0 40px 24px; border-left: 5px solid #202217; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="assets/img/illustrations/pencil.svg" alt="" style="width: 72px; height: 72px"><h3 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 40px; background: #202217; color: #A5B9F4; border-radius: 16px; padding: 2px 14px"><span class="w">Efficient</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.6">Clear process and reusable design systems that get to the point.</p></div>
+<div class="t8 rule" style="grid-column: 9 / 13; padding: 40px 0 40px 24px; border-left: 5px solid #202217; display: flex; flex-direction: column; align-items: flex-start; gap: 16px"><img src="assets/img/illustrations/vase.svg" alt="" style="width: 72px; height: 72px"><h3 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 40px; background: #A5B9F4; color: #202217; border-radius: 16px; padding: 2px 14px"><span class="w">Natural</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.6">Interfaces that feel intuitive, visuals that feel warm and human.</p></div>
+</div>
+</section>
+
+<section id="about" class="wrap" style="padding-top: 120px">
+<div class="g" style="row-gap: 48px; align-items: start">
+<div class="t8" style="grid-column: 1 / 6; aspect-ratio: 4 / 5; background: #A5B9F4; border-radius: 28px; display: flex; align-items: center; justify-content: center; position: relative">
+<span style="background: #FDFAF1; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600">[Your photo]</span>
+<img src="assets/img/logo-sticker-lime.svg" alt="" style="position: absolute; right: -24px; bottom: -24px; width: 120px; height: 122px; transform: rotate(10deg)">
+</div>
+<div class="t8" style="grid-column: 7 / 13; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<h2 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 64px; line-height: 1"><span class="w">About</span> <span class="w">me</span></h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">I studied Communication Design at Parsons School of Design, then spent three years designing brands and visuals in New York City. Today I design identities, interfaces and motion, and I treat them as one system: the brand you see should feel like the product you use.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6">I'm now doing a master's in Digital Transformation and Innovation at the University of Ottawa.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; padding-top: 8px">
+<div><div style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Education</div><div style="font-size: 16px; margin-top: 4px">BFA, Parsons · MA, uOttawa</div></div>
+<div><div style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Experience</div><div style="font-size: 16px; margin-top: 4px">3 years in NYC</div></div>
+<div><div style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Tools</div><div style="font-size: 16px; margin-top: 4px">[Figma, Illustrator, After Effects…]</div></div>
+</div>
+<a href="#contact" style="padding: 14px 24px; border: 1.5px solid #202217; border-radius: 999px; font-size: 15px; font-weight: 700">Download resume ↓</a>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="margin-top: 140px; background: #202217; color: #FDFAF1">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 40px">
+<div class="g" style="row-gap: 48px; align-items: center">
+<div class="t8" style="grid-column: 1 / 10; display: flex; flex-direction: column; gap: 20px">
+<h2 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.1; color: #FDFAF1"><span class="w">Hiring,</span> <span class="w">or</span> <span class="w">have</span> <span class="w">a</span> <span class="w">project</span> <span class="w">in</span> <span class="w">mind?</span> <span class="w">Let's</span> <span class="w">talk.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="mailto:irenexu07@gmail.com" style="background: #B9DA5F; color: #202217; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 16px">irenexu07@gmail.com</a>
+<a href="https://www.linkedin.com/in/xu-you-11b284118/" style="border: 2px solid #FDFAF1; color: #FDFAF1; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 16px">LinkedIn</a>
+</div>
+</div>
+<img class="t8" src="assets/img/illustrations/star.svg" alt="" style="grid-column: 11 / 13; justify-self: end; width: 140px; height: 140px; filter: invert(1)">
+<p style="grid-column: 1 / 13; margin: 0; font-size: 14px; color: #FDFAF1; opacity: 0.85">© 2026 Yoyo Xu (You Xu 徐悠). All rights reserved.</p>
+</div>
+</div>
 </footer>
-<div class="toast" role="status" aria-live="polite"></div>
+
+</div>
 </body>
 </html>

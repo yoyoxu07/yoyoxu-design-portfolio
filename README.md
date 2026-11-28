@@ -7,30 +7,28 @@ Plain HTML, CSS and a little JavaScript — no build step, ready for GitHub Page
 
 | Page | File |
 | --- | --- |
-| Home (hero, work tabs, values, about, contact) | `index.html` |
+| Home (hero with tic-tac-toe, selected work, values, about, contact) | `index.html` |
+| All work (filter by category) | `work/index.html` |
 | Project — Bingo Night School | `work/bingo-night-school.html` |
 | Not found | `404.html` |
 
+The pages match the **v14** design on the canvas. Interactions live in `assets/js/site.js`.
+
 ## Interactions
 
-- **Work tabs** — switch between *Brand & Graphic* and *UI/UX*. Keyboard: Tab to the tabs, then ← → / Home / End. The choice is remembered and shareable (`?track=ux`).
-- **Hero buttons** — pick a track and jump to Work.
-- **Mobile menu** — button with `aria-expanded`; closes with Esc, on link tap, or when the screen widens.
-- **Copy email** — copies the address and confirms with a small message (announced to screen readers).
-- **Hover / focus** — cards lift and their illustration tilts; every link and button has a visible focus ring.
-- **Project page** — reading progress bar at the top.
-- **Scroll reveal** — content fades in gently.
-- **Reduced motion** — all motion is switched off when the visitor's system asks for less motion.
-- **No JavaScript** — everything still works; both work tracks are shown.
+- **Track switch** — *Brand & Graphic* / *UI/UX* shows three featured projects for each track. The hero buttons pick a track too. Share `?track=ux` to open on UI/UX.
+- **Tic-tac-toe** — visitors play the flower against Yoyo's star, then "Play again" restores the illustrations.
+- **All work filter** — All, Brand, Graphic Design, UI/UX, Motion Graphics, Illustration, with live counts. Share `?cat=UI/UX` to open on a category.
+- **Hover** — big headings wiggle, "fun" bursts into illustrations, Periwinkle buttons and cards turn their text Dusk on hover.
+- **Custom cursor** and Periwinkle text selection.
+- **Reduced motion** — animation is switched off when the visitor's system asks for less motion.
 
 ## Still to add
 
-- [ ] **Allo font** — put `Allo-ExtraBold.woff2` (or `.otf`) in `assets/fonts/`. Until then titles fall back to Nunito ExtraBold.
-- [ ] **Project images** — replace the `[Cover image]` placeholders.
-- [ ] **Photo** — replace `[Your photo]` in About.
-- [ ] **Resume** — add `assets/Yoyo-Xu-Resume.pdf` (the Download resume button links there).
-- [ ] **Tools** — fill in the Tools line in About.
-- [ ] More project pages (cards without a page show "Case study coming soon").
+- [ ] **Allo font** — titles fall back to Nunito ExtraBold until the font file is added.
+- [ ] **Project images** — the covers are test images made from brand assets; The Base uses illustration placeholders.
+- [ ] **Photo**, **resume PDF** and **Tools** line in About.
+- [ ] More project pages (cards without a page say "Coming soon").
 
 ## Publish with GitHub Pages
 

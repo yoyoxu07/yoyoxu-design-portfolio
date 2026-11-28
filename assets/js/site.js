@@ -1,0 +1,129 @@
+/* yoyo xu design — page interactions (track switch, tic-tac-toe, work filter) */
+(function () {
+  'use strict';
+
+  /* ---------- Brand & Graphic / UI/UX switch (home) ---------- */
+  var picks = document.querySelectorAll('[data-pick]');
+  var tracks = document.querySelectorAll('[data-track]');
+  function setTrack(t) {
+    tracks.forEach(function (el) { el.hidden = el.getAttribute('data-track') !== t; });
+    document.querySelectorAll('button.tgb[data-pick]').forEach(function (b) {
+      var on = b.getAttribute('data-pick') === t;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  picks.forEach(function (el) {
+    el.addEventListener('click', function () { setTrack(el.getAttribute('data-pick')); });
+  });
+  if (tracks.length && /[?&]track=ux\b/.test(location.search)) setTrack('ux');
+
+  /* ---------- Tic-tac-toe (home hero) ---------- */
+  var board = document.querySelector('.ttt');
+  if (board) {
+    var cells = Array.prototype.slice.call(board.querySelectorAll('button[data-i]'));
+    var msgEl = document.getElementById('ttt-msg');
+    var again = document.getElementById('ttt-again');
+    var flowerSrc = cells[0].querySelector('img').getAttribute('src').replace(/[^/]+$/, 'flower.svg');
+    var ME = flowerSrc;
+    var YOYO = flowerSrc.replace('flower.svg', 'star-periwinkle.svg');
+    var deco = cells.map(function (c) {
+      var img = c.querySelector('img');
+      return { cls: c.className, src: img.getAttribute('src'), style: img.getAttribute('style') || '', label: c.getAttribute('aria-label') };
+    });
+    var startMsg = msgEl.textContent;
+    var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    var bd = null, over = false, last = null, mine = null;
+
+    function winner(b) {
+      for (var i = 0; i < LINES.length; i++) {
+        var l = LINES[i];
+        if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return { who: b[l[0]], line: l };
+      }
+      return null;
+    }
+    function pick(b) {
+      var free = [];
+      b.forEach(function (v, i) { if (!v) free.push(i); });
+      var whos = ['O', 'X'];
+      for (var w = 0; w < 2; w++) {
+        for (var k = 0; k < free.length; k++) {
+          var t = b.slice(); t[free[k]] = whos[w];
+          if (winner(t)) return free[k];
+        }
+      }
+      if (!b[4]) return 4;
+      var corners = [0, 2, 6, 8].filter(function (i) { return !b[i]; });
+      var pool = corners.length && Math.random() < 0.7 ? corners : free;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    function render() {
+      var w = bd ? winner(bd) : null;
+      var full = bd && bd.every(function (v) { return v; });
+      cells.forEach(function (c, i) {
+        var img = c.querySelector('img');
+        if (!bd) {
+          c.className = deco[i].cls; img.setAttribute('src', deco[i].src); img.setAttribute('style', deco[i].style);
+          c.setAttribute('aria-label', deco[i].label);
+          return;
+        }
+        var cls = 'c', label;
+        if (bd[i]) {
+          img.setAttribute('src', bd[i] === 'X' ? ME : YOYO);
+          img.setAttribute('style', 'width: ' + (bd[i] === 'X' ? '70%' : '64%') + '; height: auto;');
+          cls += ' taken' + ((i === last || i === mine) ? ' pop' : '');
+          if (w && w.line.indexOf(i) >= 0) cls += w.who === 'X' ? ' win' : ' lose';
+          label = bd[i] === 'X' ? 'Your flower' : "Yoyo's star";
+        } else {
+          img.setAttribute('src', ME); img.setAttribute('style', 'width: 70%; height: auto;');
+          cls += ' open'; label = 'Empty square, place your flower';
+        }
+        c.className = cls; c.setAttribute('aria-label', label);
+      });
+      if (!bd) msgEl.textContent = startMsg;
+      else if (w) msgEl.textContent = w.who === 'X' ? "you win! let's make something fun ✿" : 'Yoyo wins this round ☆';
+      else msgEl.textContent = full ? 'a draw — rematch?' : 'your turn';
+      again.style.visibility = bd ? 'visible' : 'hidden';
+    }
+    cells.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        if (over) return;
+        var cur = (bd || [null, null, null, null, null, null, null, null, null]).slice();
+        if (cur[i]) return;
+        cur[i] = 'X'; mine = i; last = i;
+        if (!winner(cur) && cur.some(function (v) { return !v; })) { var j = pick(cur); cur[j] = 'O'; last = j; }
+        bd = cur;
+        over = !!winner(cur) || cur.every(function (v) { return v; });
+        render();
+      });
+    });
+    again.addEventListener('click', function () { bd = null; over = false; last = null; mine = null; render(); });
+  }
+
+  /* ---------- All work: filter by category ---------- */
+  var chips = document.querySelectorAll('button[data-cat]');
+  if (chips.length) {
+    var cards = document.querySelectorAll('[data-tags]');
+    var count = document.getElementById('work-count');
+    function filter(cat) {
+      var n = 0;
+      cards.forEach(function (card) {
+        var tags = card.getAttribute('data-tags').split(' · ');
+        var show = cat === 'All' || tags.indexOf(cat) !== -1;
+        card.hidden = !show;
+        if (show) n++;
+      });
+      chips.forEach(function (ch) {
+        var on = ch.getAttribute('data-cat') === cat;
+        ch.classList.toggle('on', on);
+        ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      count.textContent = n + (n === 1 ? ' project' : ' projects');
+    }
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () { filter(ch.getAttribute('data-cat')); });
+    });
+    var q = new URLSearchParams(location.search).get('cat');
+    if (q) filter(q);
+  }
+})();
