@@ -85,34 +85,42 @@ body>div:not(#yx-intro)>*{transition:opacity .28s ease,transform .28s ease}
 html.yx-leave body>div:not(#yx-intro)>*:not(header){opacity:0;transform:translateY(-14px)}
 @media (prefers-reduced-motion: reduce){body>div:not(#yx-intro)>*{animation:none !important;transition:none !important}html.yx-leave body>div:not(#yx-intro)>*:not(header){opacity:1;transform:none}}</style>
 <style>
-#yx-intro{position:fixed;inset:0;z-index:9999;background:#FDFAF1;display:none;align-items:center;justify-content:center;animation:yi-safe 0s 7s forwards}
+#yx-intro{position:fixed;inset:0;z-index:9999;background:#FDFAF1;display:none;align-items:center;justify-content:center;animation:yi-safe 0s 9s forwards}
 html.yx-intro #yx-intro{display:flex}
 html.yx-intro body{overflow:hidden}
 html.yx-intro:not(.yx-intro-out) body>div:not(#yx-intro)>*{animation-play-state:paused !important}
 html.yx-intro-out #yx-intro{animation:yi-out .75s cubic-bezier(.7,0,.25,1) forwards}
 @keyframes yi-out{to{transform:translateY(-100%);border-radius:0 0 50% 50%/0 0 120px 120px}}
 @keyframes yi-safe{to{visibility:hidden}}
-.yi-box{display:flex;flex-direction:column;align-items:center;gap:28px}
-.yi-logo{width:72px;height:72px;display:block;animation:yi-logo .6s cubic-bezier(.2,.9,.3,1.4) both}
+.yi-box{display:flex;flex-direction:column;align-items:center;gap:22px;width:min(260px,70vw)}
+.yi-logo{width:64px;height:64px;display:block;animation:yi-logo .6s cubic-bezier(.2,.9,.3,1.4) both}
 @keyframes yi-logo{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
-.yi-grid{position:relative;width:min(240px,60vw);aspect-ratio:1/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.yi-grid{position:relative;width:100%;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .yi-lines,.yi-strike{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .yi-lines line{stroke:#202217;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:yi-draw .35s ease-out forwards}
 .yi-lines line:nth-child(2){animation-delay:.1s}.yi-lines line:nth-child(3){animation-delay:.2s}.yi-lines line:nth-child(4){animation-delay:.3s}
-.yi-strike line{stroke:#5970B0;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:yi-draw .4s 1.75s ease-out forwards}
+.yi-strike line{stroke:#5970B0;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.yi-strike.on line{animation:yi-draw .4s ease-out forwards}
 @keyframes yi-draw{to{stroke-dashoffset:0}}
-.yi-c{display:flex;align-items:center;justify-content:center}
-.yi-c img{width:62%;height:auto;opacity:0;animation:yi-pop .45s cubic-bezier(.2,.9,.3,1.4) forwards;animation-delay:var(--d)}
+.yi-c{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;transition:background-color .2s;-webkit-tap-highlight-color:transparent}
+.yi-c:hover:not(.t){background:#F3EFE2}
+.yi-c img{width:62%;height:auto;display:block;animation:yi-pop .45s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes yi-pop{from{opacity:0;transform:scale(.2) rotate(-30deg)}to{opacity:1;transform:none}}
-.yi-note{margin:0;font-family:'Gochi Hand',cursive;font-size:22px;color:#667930;transform:rotate(-3deg);opacity:0;animation:yi-fade .4s .3s forwards}
-@keyframes yi-fade{to{opacity:1}}
+.yi-c.w{background:#B9DA5F}.yi-c.l{background:#A5B9F4}
+.yi-c:focus-visible{outline:3px solid #5970B0;outline-offset:-6px}
+.yi-note{margin:0;min-height:30px;font-family:'Gochi Hand',cursive;font-size:22px;color:#667930;transform:rotate(-3deg);text-align:center}
+.yi-bar{width:100%;display:flex;flex-direction:column;gap:8px}
+.yi-track{height:10px;border-radius:999px;background:#F3EFE2;overflow:hidden;box-shadow:inset 0 0 0 2px #202217}
+.yi-fill{display:block;height:100%;width:0;border-radius:999px;background:#B9DA5F;box-shadow:inset 0 0 0 2px #202217}
+.yi-pct{font:700 13px 'Nunito',sans-serif;color:#6B6D5F;display:flex;justify-content:space-between}
+@media (prefers-reduced-motion: reduce){.yi-c img,.yi-logo{animation:none}}
 </style>
 <script>try{if(!sessionStorage.getItem('yx-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('yx-intro')}catch(e){}</script>
 <link rel="preload" href="assets/fonts/Allo-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
-<div id="yx-intro" aria-hidden="true"><div class="yi-box"><img class="yi-logo" src="assets/img/logo-mono-ink.svg" alt=""><div class="yi-grid"><svg class="yi-lines" viewBox="0 0 300 300"><line pathLength="1" x1="100" y1="8" x2="100" y2="292"/><line pathLength="1" x1="200" y1="8" x2="200" y2="292"/><line pathLength="1" x1="8" y1="100" x2="292" y2="100"/><line pathLength="1" x1="8" y1="200" x2="292" y2="200"/></svg><span class="yi-c"><img src="assets/img/illustrations/flower.svg" alt="" style="--d: 0.75s"></span><span class="yi-c"><img src="assets/img/illustrations/flower.svg" alt="" style="--d: 1.25s"></span><span class="yi-c"><img src="assets/img/illustrations/star-periwinkle.svg" alt="" style="--d: 1.0s"></span><span class="yi-c"></span><span class="yi-c"><img src="assets/img/illustrations/star-periwinkle.svg" alt="" style="--d: 0.5s"></span><span class="yi-c"></span><span class="yi-c"><img src="assets/img/illustrations/star-periwinkle.svg" alt="" style="--d: 1.5s"></span><span class="yi-c"></span><span class="yi-c"></span><svg class="yi-strike" viewBox="0 0 300 300"><line pathLength="1" x1="262" y1="38" x2="38" y2="262"/></svg></div><p class="yi-note">warming up the board…</p></div></div>
+<div id="yx-intro" role="status" aria-label="Loading"><div class="yi-box"><img class="yi-logo" src="assets/img/logo-mono-ink.svg" alt=""><div class="yi-grid"><svg class="yi-lines" viewBox="0 0 300 300" aria-hidden="true"><line pathLength="1" x1="100" y1="8" x2="100" y2="292"/><line pathLength="1" x1="200" y1="8" x2="200" y2="292"/><line pathLength="1" x1="8" y1="100" x2="292" y2="100"/><line pathLength="1" x1="8" y1="200" x2="292" y2="200"/></svg><button type="button" class="yi-c" data-i="0" aria-label="square 1"></button><button type="button" class="yi-c" data-i="1" aria-label="square 2"></button><button type="button" class="yi-c" data-i="2" aria-label="square 3"></button><button type="button" class="yi-c" data-i="3" aria-label="square 4"></button><button type="button" class="yi-c" data-i="4" aria-label="square 5"></button><button type="button" class="yi-c" data-i="5" aria-label="square 6"></button><button type="button" class="yi-c" data-i="6" aria-label="square 7"></button><button type="button" class="yi-c" data-i="7" aria-label="square 8"></button><button type="button" class="yi-c" data-i="8" aria-label="square 9"></button><svg class="yi-strike" viewBox="0 0 300 300" aria-hidden="true"><line pathLength="1" x1="0" y1="0" x2="0" y2="0"/></svg></div><p class="yi-note">play while it loads ↑</p><div class="yi-bar"><div class="yi-track"><span class="yi-fill"></span></div><div class="yi-pct"><span class="yi-lbl">Loading…</span><span class="yi-num">0%</span></div></div></div></div>
 <div style="background: #FDFAF1; color: #202217; font-family: 'Nunito', system-ui, sans-serif">
 
 <header class="wrap">
