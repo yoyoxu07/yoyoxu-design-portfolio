@@ -52,7 +52,15 @@ footer .bt,.dk .bt{--sh:#FDFAF1}
 .fig{margin:0}.fig figcaption{margin-top:10px;font-size:14px;font-weight:700;color:#6B6D5F}.dk .fig figcaption{color:#E6E1D0}
 .hd{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.hd>*{grid-column:auto !important}.hd nav{flex-wrap:nowrap !important}@media (max-width:560px){.hd nav a{padding:10px 8px !important}.hd nav .bt{margin-left:4px !important;padding:10px 14px !important}}
 </style>
-<style>[hidden]{display:none !important}html,body{overflow-x:clip}</style>
+<style>[hidden]{display:none !important}html,body{overflow-x:clip}
+/* page transition: content floats in on arrival, drifts out on leave (header stays put) */
+@keyframes yx-in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+body>div>*:not(header){animation:yx-in .8s cubic-bezier(.22,.8,.24,1) backwards}
+body>div>*:nth-child(3){animation-delay:.08s}body>div>*:nth-child(4){animation-delay:.16s}body>div>*:nth-child(n+5){animation-delay:.24s}
+body>div>header{animation:yx-hd .5s ease backwards}@keyframes yx-hd{from{opacity:0}to{opacity:1}}
+body>div>*{transition:opacity .28s ease,transform .28s ease}
+html.yx-leave body>div>*:not(header){opacity:0;transform:translateY(-14px)}
+@media (prefers-reduced-motion: reduce){body>div>*{animation:none !important;transition:none !important}html.yx-leave body>div>*:not(header){opacity:1;transform:none}}</style>
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>

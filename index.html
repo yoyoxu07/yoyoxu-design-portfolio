@@ -32,7 +32,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}a:focu
 a{color:#202217;text-decoration:none}a:hover{color:#667930}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:content-box}
 .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
-.yx-marquee{animation:yx-m 32s linear infinite}section:hover>.yx-marquee{animation-play-state:paused}@keyframes yx-m{to{transform:translateX(-50%)}}
+.yx-marquee{animation:yx-m 32s linear infinite}section:hover>.yx-marquee{animation-play-state:paused}@keyframes yx-m{to{transform:translateX(-25%)}}
 .wig .w{display:inline-block;transform-origin:50% 80%}.wig:hover .w{animation:wig .6s ease-in-out}.wig .w:nth-child(2n){animation-delay:.06s}.wig .w:nth-child(3n){animation-delay:.12s}
 @keyframes wig{25%{transform:rotate(-6deg) translateY(-6px)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg) translateY(-2px)}}
 .fun{position:relative;display:inline-block;transition:background-color .3s,transform .35s cubic-bezier(.2,.9,.3,1.4)}.fun:hover{background-color:#A5B9F4 !important;transform:rotate(-5deg) scale(1.08)}
@@ -76,7 +76,15 @@ footer .bt,.dk .bt{--sh:#FDFAF1}
 @media (hover: none){[data-hl]:hover .fr{background:#F3EFE2}[data-hl]:hover h3 .w{background-size:0% 32%}}
 .hd{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.hd>*{grid-column:auto !important}.hd nav{flex-wrap:nowrap !important}@media (max-width:560px){.hd nav a{padding:10px 8px !important}.hd nav .bt{margin-left:4px !important;padding:10px 14px !important}}
 </style>
-<style>[hidden]{display:none !important}html,body{overflow-x:clip}</style>
+<style>[hidden]{display:none !important}html,body{overflow-x:clip}
+/* page transition: content floats in on arrival, drifts out on leave (header stays put) */
+@keyframes yx-in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+body>div>*:not(header){animation:yx-in .8s cubic-bezier(.22,.8,.24,1) backwards}
+body>div>*:nth-child(3){animation-delay:.08s}body>div>*:nth-child(4){animation-delay:.16s}body>div>*:nth-child(n+5){animation-delay:.24s}
+body>div>header{animation:yx-hd .5s ease backwards}@keyframes yx-hd{from{opacity:0}to{opacity:1}}
+body>div>*{transition:opacity .28s ease,transform .28s ease}
+html.yx-leave body>div>*:not(header){opacity:0;transform:translateY(-14px)}
+@media (prefers-reduced-motion: reduce){body>div>*{animation:none !important;transition:none !important}html.yx-leave body>div>*:not(header){opacity:1;transform:none}}</style>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -125,6 +133,8 @@ footer .bt,.dk .bt{--sh:#FDFAF1}
 <section aria-label="What I do" style="background: #202217; color: #FDFAF1; overflow: hidden">
 <div class="yx-marquee" style="display: flex; width: max-content; padding: 22px 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 28px; white-space: nowrap">
 <div style="display: flex; gap: 28px; padding-right: 28px"><span>Branding</span><span style="color: #B9DA5F">✦</span><span>Visual identity</span><span style="color: #A5B9F4">✦</span><span>UI design</span><span style="color: #B9DA5F">✦</span><span>UX research</span><span style="color: #A5B9F4">✦</span><span>Motion graphics</span><span style="color: #B9DA5F">✦</span><span>Illustration</span><span style="color: #A5B9F4">✦</span></div>
+<div aria-hidden="true" style="display: flex; gap: 28px; padding-right: 28px"><span>Branding</span><span style="color: #B9DA5F">✦</span><span>Visual identity</span><span style="color: #A5B9F4">✦</span><span>UI design</span><span style="color: #B9DA5F">✦</span><span>UX research</span><span style="color: #A5B9F4">✦</span><span>Motion graphics</span><span style="color: #B9DA5F">✦</span><span>Illustration</span><span style="color: #A5B9F4">✦</span></div>
+<div aria-hidden="true" style="display: flex; gap: 28px; padding-right: 28px"><span>Branding</span><span style="color: #B9DA5F">✦</span><span>Visual identity</span><span style="color: #A5B9F4">✦</span><span>UI design</span><span style="color: #B9DA5F">✦</span><span>UX research</span><span style="color: #A5B9F4">✦</span><span>Motion graphics</span><span style="color: #B9DA5F">✦</span><span>Illustration</span><span style="color: #A5B9F4">✦</span></div>
 <div aria-hidden="true" style="display: flex; gap: 28px; padding-right: 28px"><span>Branding</span><span style="color: #B9DA5F">✦</span><span>Visual identity</span><span style="color: #A5B9F4">✦</span><span>UI design</span><span style="color: #B9DA5F">✦</span><span>UX research</span><span style="color: #A5B9F4">✦</span><span>Motion graphics</span><span style="color: #B9DA5F">✦</span><span>Illustration</span><span style="color: #A5B9F4">✦</span></div>
 </div>
 </section>

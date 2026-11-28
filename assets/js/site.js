@@ -84,15 +84,22 @@
     if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
   }
 
-  /* ---------- Loading cursor while moving to another page ---------- */
+  /* ---------- Page transition: drift out, loading cursor, then the next page floats in ---------- */
   var root = document.documentElement;
-  window.addEventListener('pageshow', function () { root.classList.remove('yx-loading'); });
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('pageshow', function () { root.classList.remove('yx-loading', 'yx-leave'); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank' || a.hasAttribute('download')) return;
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:)/.test(h)) return;
+    if (a.protocol !== location.protocol || a.host !== location.host) return;
     root.classList.add('yx-loading');
+    if (still) return;
+    e.preventDefault();
+    root.classList.add('yx-leave');
+    var dest = a.href;
+    setTimeout(function () { location.href = dest; }, 260);
   });
 
   /* ---------- Tic-tac-toe (home hero) ---------- */
