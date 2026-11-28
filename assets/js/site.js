@@ -84,56 +84,35 @@
     if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
   }
 
-  /* ---------- First visit: cream water rises on a green screen, the logo turns solid and flies into the header ---------- */
-  function yxIntroFill(el) {
-    var back = el.querySelector('.yi-w2'), front = el.querySelector('.yi-w1');
-    var num = el.querySelector('.yi-num'), logo = el.querySelector('.yi-logo');
-    return {
-      set: function (p) {
-        var H = el.clientHeight + 40;
-        front.style.height = (p * H) + 'px';
-        back.style.height = (Math.min(1, p * 1.06 + 0.01) * H) + 'px';
-        num.textContent = Math.round(p * 100) + '%';
-      },
-      reset: function () {
-        logo.classList.remove('solid', 'fly'); logo.style.transform = ''; num.classList.remove('gone');
-      },
-      // outline -> solid black, then fly into the header logo's spot
-      finish: function (target, done) {
-        num.classList.add('gone'); logo.classList.add('solid');
-        setTimeout(function () {
-          var a = logo.getBoundingClientRect(), b = target ? target.getBoundingClientRect() : a;
-          var s = b.width / a.width;
-          var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-          logo.classList.add('fly');
-          logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
-          setTimeout(done, 560);
-        }, 260);
-      }
-    };
+  /* ---------- First visit: logo + a quick tic-tac-toe, then the logo shrinks into the header and the page slides up ---------- */
+  // Hand-off: the game fades out while the logo shrinks into the header logo's spot.
+  function yxIntroFinish(el, target, done) {
+    var logo = el.querySelector('.yi-logo'), stage = el.querySelector('.yi-stage');
+    stage.classList.add('out');
+    var a = logo.getBoundingClientRect(), b = target ? target.getBoundingClientRect() : a;
+    var s = b.width / a.width;
+    var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+    logo.classList.add('fly');
+    logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+    setTimeout(done, 560);
   }
 
   (function () {
     var r = document.documentElement, el = document.getElementById('yx-intro');
     if (!r.classList.contains('yx-intro') || !el) return;
-    var fill = yxIntroFill(el);
-    var DUR = 1800, t0 = performance.now(), loaded = document.readyState === 'complete', gone = false;
-    if (!loaded) window.addEventListener('load', function () { loaded = true; }, { once: true });
+    var PLAY = 2500, t0 = performance.now(), gone = false, started = false;
     function lift() {
       if (gone) return; gone = true;
       try { sessionStorage.setItem('yx-intro', '1'); } catch (err) {}
       r.classList.add('yx-intro-out');
-      setTimeout(function () { r.classList.remove('yx-intro', 'yx-intro-out'); }, 600);
+      setTimeout(function () { r.classList.remove('yx-intro', 'yx-intro-out'); }, 700);
     }
-    function frame(now) {
-      if (gone) return;
-      var t = Math.min(1, (now - t0) / DUR), p = 1 - Math.pow(1 - t, 1.8);
-      if (!loaded) p = Math.min(p, 0.92);
-      fill.set(p);
-      if (p >= 1) { fill.finish(document.querySelector('header img'), lift); return; }
-      requestAnimationFrame(frame);
+    function go() {
+      if (started || gone) return; started = true;
+      yxIntroFinish(el, document.querySelector('header img'), lift);
     }
-    requestAnimationFrame(frame);
+    function ready() { setTimeout(go, Math.max(0, PLAY - (performance.now() - t0))); }
+    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });
     setTimeout(lift, 8000);
   })();
 
