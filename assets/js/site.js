@@ -84,6 +84,22 @@
     if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
   }
 
+  /* ---------- First visit: logo + tic-tac-toe loading screen, then it lifts away ---------- */
+  (function () {
+    var r = document.documentElement;
+    if (!r.classList.contains('yx-intro')) return;
+    var MIN = 2400, MAX = 5000, gone = false;
+    function lift() {
+      if (gone) return; gone = true;
+      try { sessionStorage.setItem('yx-intro', '1'); } catch (err) {}
+      r.classList.add('yx-intro-out');
+      setTimeout(function () { r.classList.remove('yx-intro', 'yx-intro-out'); }, 800);
+    }
+    function ready() { setTimeout(lift, Math.max(0, MIN - performance.now())); }
+    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });
+    setTimeout(lift, MAX);
+  })();
+
   /* ---------- Page transition: drift out, loading cursor, then the next page floats in ---------- */
   var root = document.documentElement;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

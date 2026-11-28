@@ -15,12 +15,13 @@ Plain HTML, CSS and a little JavaScript — no build step, ready for GitHub Page
 | Project — The Base (Brand + UX Case Study) | `work/the-base.html` |
 | Not found | `404.html` |
 
-The pages match the **v25** design on the canvas. Interactions live in `assets/js/site.js`.
+The pages match the **v26** design on the canvas. Interactions live in `assets/js/site.js`.
 
 ## Interactions
 
 - **Brand / UX Case Study chapters** — O! Locals, ArtBin and The Base have two chapters with a sliding switch. The choice is remembered across the site (`localStorage`); share `?track=ux` or `?track=brand` to open on a side.
 - **Track switch** — *Brand & Graphic* / *UI/UX* shows three featured projects for each track. The hero buttons pick a track too. Share `?track=ux` to open on UI/UX.
+- **Loading screen** — on a visitor's first page of each visit, the logo and a quick tic-tac-toe game (Yoyo's star wins) play, then the screen lifts away. Skipped for reduced motion. Open a new tab or clear `sessionStorage` to see it again.
 - **Tic-tac-toe** — visitors play the flower against Yoyo's star, then "Play again" restores the illustrations.
 - **All work filter** — All, Brand, Graphic Design, UI/UX, Motion Graphics, Illustration, with live counts. Share `?cat=UI/UX` to open on a category.
 - **Hover** — big headings wiggle, "fun" bursts into illustrations, Periwinkle buttons and cards turn their text Dusk on hover.
