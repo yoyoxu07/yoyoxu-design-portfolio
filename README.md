@@ -12,7 +12,7 @@ Plain HTML, CSS and a little JavaScript — no build step, ready for GitHub Page
 | Project — Bingo Night School | `work/bingo-night-school.html` |
 | Not found | `404.html` |
 
-The pages match the **v14** design on the canvas. Interactions live in `assets/js/site.js`.
+The pages match the **v17** design on the canvas. Interactions live in `assets/js/site.js`.
 
 ## Interactions
 
@@ -20,6 +20,9 @@ The pages match the **v14** design on the canvas. Interactions live in `assets/j
 - **Tic-tac-toe** — visitors play the flower against Yoyo's star, then "Play again" restores the illustrations.
 - **All work filter** — All, Brand, Graphic Design, UI/UX, Motion Graphics, Illustration, with live counts. Share `?cat=UI/UX` to open on a category.
 - **Hover** — big headings wiggle, "fun" bursts into illustrations, Periwinkle buttons and cards turn their text Dusk on hover.
+- **Highlight / About / Get in touch** slide smoothly to their section. From another page they open the home page at the top, then slide down (`?to=work`, `?to=about`).
+- **Highlight Works hover** — the project's image frames fill with its colour and its title gets a highlighter line; images open the project.
+- **Buttons** — every pill button lifts or changes colour on hover.
 - **Custom cursor** and Periwinkle text selection.
 - **Reduced motion** — animation is switched off when the visitor's system asks for less motion.
 

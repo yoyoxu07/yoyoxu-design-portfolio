@@ -2,6 +2,47 @@
 (function () {
   'use strict';
 
+  /* ---------- Smooth, eased scroll to a section ---------- */
+  var raf = 0;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var start = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var end = el.getBoundingClientRect().top + start;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { window.scrollTo(0, end); return; }
+    var dist = end - start;
+    var dur = Math.min(1600, Math.max(900, Math.abs(dist) * 0.4));
+    var t0 = performance.now();
+    cancelAnimationFrame(raf);
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * ease(t));
+      if (t < 1) raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+  }
+  // Stop the animation if the visitor scrolls themselves.
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { cancelAnimationFrame(raf); }, { passive: true });
+  });
+  // Links to a section on this page slide there; links to another page carry ?to=.
+  document.querySelectorAll('a[data-goto]').forEach(function (a) {
+    var id = a.getAttribute('data-goto');
+    if (a.getAttribute('href').charAt(0) === '#' && document.getElementById(id)) {
+      a.addEventListener('click', function (e) { e.preventDefault(); goTo(id); });
+    }
+  });
+  // Arriving from another page: start at the top, then slide down.
+  var arrive = new URLSearchParams(location.search).get('to');
+  if (arrive && document.getElementById(arrive)) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    history.replaceState(null, '', location.pathname + location.hash);
+    setTimeout(function () { goTo(arrive); }, 120);
+  }
+
   /* ---------- Brand & Graphic / UI/UX switch (home) ---------- */
   var picks = document.querySelectorAll('[data-pick]');
   var tracks = document.querySelectorAll('[data-track]');
@@ -14,7 +55,10 @@
     });
   }
   picks.forEach(function (el) {
-    el.addEventListener('click', function () { setTrack(el.getAttribute('data-pick')); });
+    el.addEventListener('click', function (e) {
+      setTrack(el.getAttribute('data-pick'));
+      if (el.tagName === 'A') { e.preventDefault(); goTo('work'); }
+    });
   });
   if (tracks.length && /[?&]track=ux\b/.test(location.search)) setTrack('ux');
 
