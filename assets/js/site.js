@@ -84,82 +84,39 @@
     if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
   }
 
-  /* ---------- First visit: a playable tic-tac-toe + progress bar, then the screen lifts away ---------- */
-  function yxIntroGame(el, o) {
-    var cells = Array.prototype.slice.call(el.querySelectorAll('.yi-c'));
-    var msg = el.querySelector('.yi-note'), strike = el.querySelector('.yi-strike'), line = strike.querySelector('line');
-    var fill = el.querySelector('.yi-fill'), num = el.querySelector('.yi-num'), lbl = el.querySelector('.yi-lbl');
-    var L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-    var bd, over, busy, timers = [];
-    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); }
-    function winner(b) { for (var i = 0; i < L.length; i++) { var l = L[i]; if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return { who: b[l[0]], line: l }; } return null; }
-    function find(who) { for (var i = 0; i < 9; i++) { if (!bd[i]) { var t = bd.slice(); t[i] = who; if (winner(t)) return i; } } return -1; }
-    function pick() {
-      var free = []; bd.forEach(function (v, i) { if (!v) free.push(i); });
-      var w = find('O'); if (w >= 0 && Math.random() < 0.6) return w;
-      var k = find('X'); if (k >= 0 && Math.random() < 0.35) return k;
-      return free[Math.floor(Math.random() * free.length)];
-    }
-    function reset() {
-      bd = [null,null,null,null,null,null,null,null,null]; over = false; busy = false;
-      cells.forEach(function (c) { c.className = 'yi-c'; c.innerHTML = ''; c.setAttribute('aria-label', 'Empty square'); });
-      strike.classList.remove('on'); msg.textContent = 'play while it loads ↑';
-    }
-    function put(i, who) {
-      bd[i] = who; var c = cells[i];
-      c.className = 'yi-c t'; c.setAttribute('aria-label', who === 'X' ? 'Your flower' : "Yoyo's star");
-      c.innerHTML = '<img src="' + (who === 'X' ? o.flower : o.star) + '" alt="">';
-    }
-    function check() {
-      var w = winner(bd), full = bd.every(function (v) { return v; });
-      if (!w && !full) return false;
-      over = true;
-      if (w) {
-        w.line.forEach(function (i) { cells[i].classList.add(w.who === 'X' ? 'w' : 'l'); });
-        var a = w.line[0], z = w.line[2];
-        line.setAttribute('x1', (a % 3) * 100 + 50); line.setAttribute('y1', Math.floor(a / 3) * 100 + 50);
-        line.setAttribute('x2', (z % 3) * 100 + 50); line.setAttribute('y2', Math.floor(z / 3) * 100 + 50);
-        void strike.getBoundingClientRect(); strike.classList.add('on');
-        msg.textContent = w.who === 'X' ? 'you win! ✿' : 'Yoyo wins this round ☆';
-      } else msg.textContent = 'a draw — again?';
-      later(reset, 1700);
-      return true;
-    }
-    cells.forEach(function (c, i) {
-      c.addEventListener('click', function () {
-        if (over || busy || bd[i]) return;
-        put(i, 'X'); if (check()) return;
-        busy = true; msg.textContent = '…';
-        later(function () { put(pick(), 'O'); busy = false; if (!check()) msg.textContent = 'your turn'; }, 380);
-      });
-    });
-    reset();
-    var api = {
-      set: function (p) { var n = Math.round(p * 100); fill.style.width = n + '%'; num.textContent = n + '%'; if (n >= 100) lbl.textContent = 'Ready!'; },
-      stop: function () { timers.forEach(clearTimeout); }
+  /* ---------- First visit: the page fills with green like water, then the screen lifts away ---------- */
+  function yxIntroFill(el) {
+    var back = el.querySelector('.yi-w2'), front = el.querySelector('.yi-w1');
+    var num = el.querySelector('.yi-num'), note = el.querySelector('.yi-note');
+    return {
+      set: function (p) {
+        var H = el.clientHeight + 40, n = Math.round(p * 100);
+        front.style.height = (p * H) + 'px';
+        back.style.height = (Math.min(1, p * 1.06 + 0.01) * H) + 'px';
+        num.textContent = n + '%';
+        if (n >= 100) note.textContent = 'ready!';
+      }
     };
-    return api;
   }
 
   (function () {
     var r = document.documentElement, el = document.getElementById('yx-intro');
     if (!r.classList.contains('yx-intro') || !el) return;
-    var base = el.querySelector('.yi-logo').getAttribute('src').replace(/[^/]+$/, '');
-    var game = yxIntroGame(el, { flower: base + 'illustrations/flower.svg', star: base + 'illustrations/star-periwinkle.svg' });
-    var DUR = 4200, t0 = performance.now(), loaded = document.readyState === 'complete', gone = false;
+    var fill = yxIntroFill(el);
+    var DUR = 3600, t0 = performance.now(), loaded = document.readyState === 'complete', gone = false;
     if (!loaded) window.addEventListener('load', function () { loaded = true; }, { once: true });
     function lift() {
-      if (gone) return; gone = true; game.stop();
+      if (gone) return; gone = true;
       try { sessionStorage.setItem('yx-intro', '1'); } catch (err) {}
       r.classList.add('yx-intro-out');
-      setTimeout(function () { r.classList.remove('yx-intro', 'yx-intro-out'); }, 800);
+      setTimeout(function () { r.classList.remove('yx-intro', 'yx-intro-out'); }, 900);
     }
     function frame(now) {
       if (gone) return;
-      var t = Math.min(1, (now - t0) / DUR), p = 1 - Math.pow(1 - t, 1.6);
+      var t = Math.min(1, (now - t0) / DUR), p = 1 - Math.pow(1 - t, 1.8);
       if (!loaded) p = Math.min(p, 0.92);
-      game.set(p);
-      if (p >= 1) { setTimeout(lift, 450); return; }
+      fill.set(p);
+      if (p >= 1) { setTimeout(lift, 400); return; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
