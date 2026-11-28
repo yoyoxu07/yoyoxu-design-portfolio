@@ -92,7 +92,7 @@
     var a = logo.getBoundingClientRect(), b = target ? target.getBoundingClientRect() : a;
     var s = b.width / a.width;
     var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-    logo.classList.add('fly');
+    logo.classList.add('fly'); void logo.offsetWidth;
     logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
     setTimeout(done, 560);
   }
