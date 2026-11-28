@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtBin — Yoyo Xu</title>
+<meta name="description" content="An NFT art community that connects emerging artists with collectors. Brand and UX case study.">
+<meta property="og:title" content="ArtBin — Yoyo Xu">
+<meta property="og:description" content="An NFT art community that connects emerging artists with collectors. Brand and UX case study.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDFAF1}
+a{color:#202217;text-decoration:none}a:hover{color:#667930}
+html,body,*,*::before,*::after{cursor:url(../assets/img/cursor.png) 9 3,auto !important}
+a,a *,button,button *,summary,label,select,.fun,.fun *{cursor:url(../assets/img/cursor-pointer.png) 12 4,pointer !important}
+html.yx-loading,html.yx-loading *{cursor:url(../assets/img/cursor-loading.png) 5 3,progress !important}
+html,body{overflow-x:clip}
+::selection{background:#A5B9F4;color:#202217}
+.pv:hover,.pv:hover *{color:#5970B0 !important}
+.wig .w{display:inline-block;transform-origin:50% 80%}.wig:hover .w{animation:wig .6s ease-in-out}.wig .w:nth-child(2n){animation-delay:.06s}.wig .w:nth-child(3n){animation-delay:.12s}
+@keyframes wig{25%{transform:rotate(-6deg) translateY(-6px)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg) translateY(-2px)}}
+@media (prefers-reduced-motion: reduce){.wig:hover .w{animation:none}}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:content-box}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+@media (max-width:1199px){.g{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:24px}.g>.t8{grid-column:1/-1 !important}.g>.t4{grid-column:span 4 !important}.g>.rule{margin-left:0 !important;border-left:0 !important;padding-left:0 !important}}
+@media (max-width:767px){.wrap{padding:0 20px}.g{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}.g>*{grid-column:1/-1 !important}.g>.rule{border-top:2px solid #202217}}
+@media (max-width:1199px){.g.kw{grid-template-columns:repeat(3,minmax(0,1fr)) !important;column-gap:0 !important}.g.kw>div{grid-column:auto !important;padding:32px 0 32px 12px !important;font-size:clamp(22px,5.6vw,56px) !important;gap:12px !important}.g.kw>div:first-child{padding-left:0 !important}.g.kw>.rule{border-left:3px solid #202217 !important;border-top:0 !important}.g.kw img{width:clamp(32px,7vw,56px) !important;height:auto !important}.g.kw .wig{padding:2px 10px !important;border-radius:12px !important}}
+.bt{--sh:#202217;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),background-color .2s,color .2s,box-shadow .2s}.bt:hover{transform:translateY(-3px)}
+.bt-lime:hover{color:#667930 !important;box-shadow:0 4px 0 var(--sh)}.bt-peri:hover{box-shadow:0 4px 0 var(--sh)}
+.bt-ink:hover{background:#B9DA5F !important;color:#667930 !important;box-shadow:0 4px 0 var(--sh)}.bt-line:hover{background:#202217 !important;color:#FDFAF1 !important}.bt-line-light:hover{background:#FDFAF1 !important;color:#202217 !important}
+footer .bt,.dk .bt{--sh:#FDFAF1}
+@media (prefers-reduced-motion: reduce){.bt,.bt:hover{transition:none;transform:none}}
+.tgw{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:2px solid #202217;border-radius:999px;background:#FDFAF1}
+.tgi{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 12px) / 2);border-radius:999px;background:#B9DA5F;transition:transform .45s cubic-bezier(.4,0,.2,1)}.tgi.r{transform:translateX(calc(100% + 4px))}
+.tgb{all:unset;position:relative;z-index:1;text-align:center;white-space:nowrap;padding:12px 22px;border-radius:999px;font:700 16px 'Nunito',sans-serif;color:#202217;transition:background-color .2s}.tgb:hover{background:rgba(243,239,226,.8)}.tgb.on:hover{background:transparent}
+.tgb:focus-visible{outline:3px solid #5970B0;outline-offset:2px}
+.trk-l{animation:trkL .6s cubic-bezier(.2,.8,.2,1)}.trk-r{animation:trkR .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes trkL{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}@keyframes trkR{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+.ph{background:#F3EFE2;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-size:15px;font-weight:700;color:#6B6D5F;border:2px dashed #E6E1D0}
+.dk .ph{background:#2c2f22;border-color:#3d4130;color:#E6E1D0}
+.num{font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800;font-size:clamp(56px,8vw,120px);line-height:.9}
+@media (max-width:1199px){.chsw{position:static !important}}
+@media (prefers-reduced-motion: reduce){.tgi{transition:none}.trk-l,.trk-r{animation:none}}
+@font-face{font-family:'Allo';font-weight:800;font-style:normal;font-display:swap;src:url(../assets/img/../fonts/Allo-ExtraBold.woff2) format('woff2')}
+.im{display:block;width:100%;height:auto;border-radius:24px}.im.bd{border:2px solid #E6E1D0;background:#fff}.im.cv{height:100%;object-fit:cover}
+.fig{margin:0}.fig figcaption{margin-top:10px;font-size:14px;font-weight:700;color:#6B6D5F}.dk .fig figcaption{color:#E6E1D0}
+.hd{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.hd>*{grid-column:auto !important}.hd nav{flex-wrap:nowrap !important}@media (max-width:560px){.hd nav a{padding:10px 8px !important}.hd nav .bt{margin-left:4px !important;padding:10px 14px !important}}
+</style>
+<style>[hidden]{display:none !important}html,body{overflow-x:clip}</style>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<div style="background: #FDFAF1; color: #202217; font-family: 'Nunito', system-ui, sans-serif">
+
+<header class="wrap">
+<div class="g hd" style="min-height: 80px; align-items: center">
+<a href="../" aria-label="yoyo xu design home" style="grid-column: 1 / 3"><img src="../assets/img/logo-mono-ink.svg" alt="" style="width: 48px; height: 48px; display: block"></a>
+<nav style="grid-column: 7 / 13; justify-self: end; display: flex; align-items: center; gap: 4px; flex-wrap: nowrap">
+<a href="../?to=work" data-goto="work" style="padding: 12px 14px; font-size: 15px; font-weight: 700">Highlight</a>
+<a href="./" style="padding: 12px 14px; font-size: 15px; font-weight: 700">Work</a>
+<a href="../?to=about" data-goto="about" style="padding: 12px 14px; font-size: 15px; font-weight: 700">About</a>
+<a class="bt bt-ink" href="#contact" data-goto="contact" style="margin-left: 8px; padding: 12px 20px; background: #202217; color: #FDFAF1; border-radius: 999px; font-size: 15px; font-weight: 700">Get in touch</a>
+</nav>
+</div>
+</header>
+
+<section class="wrap" style="padding-top: 40px">
+<div class="g" style="row-gap: 28px">
+<a href="./" class="t4" style="grid-column: 1 / 7; font-size: 14px; font-weight: 700; color: #667930">← All work</a>
+<span class="t4" style="grid-column: 7 / 13; justify-self: end; font-size: 14px; font-weight: 700">Brand · UI/UX</span>
+<h1 class="wig" style="grid-column: 1 / 13; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.01em"><span class="w">ArtBin</span></h1>
+<p class="t8" style="grid-column: 1 / 9; margin: 0; font-size: 22px; line-height: 1.5">Connecting the public with emerging artists, and making modern art easier to understand.</p>
+</div>
+<div class="g" style="margin-top: 28px; border-top: 5px solid #202217; border-bottom: 5px solid #202217"><div class="t4" style="grid-column: 1 / 4; padding: 20px 0"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Role</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">UI/UX designer, brand designer</div></div><div class="t4 rule" style="grid-column: 4 / 7; padding: 20px 0 20px 24px; border-left: 5px solid #202217"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Team</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">Solo project</div></div><div class="t4 rule" style="grid-column: 7 / 10; padding: 20px 0 20px 24px; border-left: 5px solid #202217"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Timeline</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">UI/UX Jul 2022 (2 months) · Branding Jun 2023 (1.5 months)</div></div><div class="t4 rule" style="grid-column: 10 / 13; padding: 20px 0 20px 24px; border-left: 5px solid #202217"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Deliverables</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">Brand, app, web UI</div></div></div>
+</section>
+<section class="wrap" style="padding-top: 32px"><div class="g">
+<div style="grid-column: 1 / 13; height: 640px; background: #202217; border-radius: 32px; position: relative; overflow: hidden"><img src="../assets/img/work/ab_00.jpg" alt="ArtBin cover" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+</div></section>
+<section class="wrap chsw" aria-label="Choose a chapter" style="padding-top: 56px; position: sticky; top: 0; z-index: 5">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 16px 0; background: #FDFAF1">
+<p style="margin: 0; font-family: 'Gochi Hand', cursive; font-size: 24px; color: #667930; transform: rotate(-2deg)">two ways to read this project →</p>
+<div role="group" aria-label="Choose a chapter" class="tgw">
+<span class="tgi" aria-hidden="true"></span>
+<button type="button" class="tgb on" aria-pressed="true" data-pick="brand">Brand</button>
+<button type="button" class="tgb" aria-pressed="false" data-pick="ux">UX Case Study</button>
+</div></div></section>
+<div class="" data-track="brand">
+<section class="wrap " style="padding-top: 88px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 6; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">The</span> <span class="w">brand</span></h2><p class="t8" style="grid-column: 7 / 13; margin: 0; font-size: 18px; line-height: 1.65; color: inherit">ArtBin is an NFT art community platform where art lovers can celebrate modern art without barriers. Members of all skill levels can connect with artists and share original artworks or fan creations.</p></div></section>
+<section class="wrap " style="padding-top: 64px"><div class="g" style="row-gap: 24px"><figure class="fig t8" style="grid-column: 1 / 13; "><img class="im" src="../assets/img/work/ab_17.jpg" alt="ArtBin logo grid" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im cv" src="../assets/img/work/ab_18.jpg" alt="Sticker mockup" loading="lazy" style="aspect-ratio: 16 / 9; "></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im cv" src="../assets/img/work/ab_19.jpg" alt="ArtBin graphic" loading="lazy" style="aspect-ratio: 16 / 9; "></figure><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im cv" src="../assets/img/work/ab_20.jpg" alt="Poster" loading="lazy" style="aspect-ratio: 4 / 5; "></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im cv" src="../assets/img/work/ab_21.jpg" alt="T-shirt" loading="lazy" style="aspect-ratio: 4 / 5; "></figure><figure class="fig t8" style="grid-column: 1 / 13; "><img class="im" src="../assets/img/work/ab_22.jpg" alt="Poster wall" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im cv" src="../assets/img/work/ab_23.jpg" alt="Shipping box mockup" loading="lazy" style="aspect-ratio: 16 / 9; "></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im cv" src="../assets/img/work/ab_24.jpg" alt="Packaging" loading="lazy" style="aspect-ratio: 16 / 9; "></figure><figure class="fig t8" style="grid-column: 1 / 13; "><img class="im" src="../assets/img/work/ab_25.jpg" alt="Iconika branding mockup" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im cv" src="../assets/img/work/ab_15.jpg" alt="Instagram post" loading="lazy" style="aspect-ratio: 16 / 9; "></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im cv" src="../assets/img/work/ab_16.jpg" alt="App design" loading="lazy" style="aspect-ratio: 16 / 9; "></figure></div></section>
+<section class="wrap " style="padding-top: 120px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">Web</span> <span class="w">UI</span> <span class="w">video</span></h2><a href="https://vimeo.com/1042284422" target="_blank" rel="noopener" class="t8 bt" style="grid-column: 1 / 13; position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 32px; overflow: hidden; background: #202217"><img src="../assets/img/work/ab_16.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8"><span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 88px; height: 88px; border-radius: 50%; background: #B9DA5F; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#202217"/></svg></span><span style="position: absolute; left: 24px; bottom: 24px; background: #FDFAF1; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700">Watch on Vimeo ↗</span></a></div></section>
+</div>
+<div class="" data-track="ux" hidden>
+<section class="wrap " style="padding-top: 88px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 6; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">Overview</span></h2><p class="t8" style="grid-column: 7 / 13; margin: 0; font-size: 18px; line-height: 1.65; color: inherit">ArtBin is an NFT art community platform where art lovers celebrate modern art together, and members of all levels can connect with artists through original artworks or fan creations.</p></div></section>
+<section class="wrap " style="padding-top: 64px"><div class="g" style="row-gap: 24px"><div class="t8" style="grid-column: 1 / 13; background: #F3EFE2; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 14px"><div class="" style="font-size: 13px; font-weight: 700; color: #5970B0; text-transform: uppercase; letter-spacing: 0.08em">Problem</div><p style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.25">NFTs make digital art more secure and valuable to collect, but many emerging NFT artists remain unknown. Their work is hard to understand, so it is hard to reach buyers.</p></div></div></section>
+<section class="wrap " style="padding-top: 120px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">User</span> <span class="w">research</span></h2><p class="t8" style="grid-column: 1 / 8; margin: 0; font-size: 18px; line-height: 1.65; color: #6B6D5F">Focused on how people collect NFT art online, and on solutions that could help young artists.</p><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im bd" src="../assets/img/work/ab_03.jpg" alt="How can artists sell artworks" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im bd" src="../assets/img/work/ab_04.jpg" alt="Buyers and artists relationship" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im bd" src="../assets/img/work/ab_05.jpg" alt="Interview insights" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im bd" src="../assets/img/work/ab_06.jpg" alt="Key issues" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 1 / 13; "><img class="im bd" src="../assets/img/work/ab_07.jpg" alt="Competitor research" loading="lazy" style=""></figure></div></section>
+<section class="wrap " style="padding-top: 120px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 9; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">Define</span></h2><div class="t8" style="grid-column: 1 / 7; background: #F3EFE2; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 14px"><div class="" style="font-size: 13px; font-weight: 700; color: #5970B0; text-transform: uppercase; letter-spacing: 0.08em">Mission</div><p style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.25">A community that connects unknown NFT junior artists with collectors.</p></div><div class="t8" style="grid-column: 7 / 13; background: #B9DA5F; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #202217; text-transform: uppercase; letter-spacing: 0.08em">Goals</div><p style="margin: 0; font-size: 18px; line-height: 1.5">Promote artists' works to wider audiences</p><p style="margin: 0; font-size: 18px; line-height: 1.5">Help artists build fan bases</p><p style="margin: 0; font-size: 18px; line-height: 1.5">Attract new collectors</p></div><figure class="fig t8" style="grid-column: 1 / 7; "><img class="im bd" src="../assets/img/work/ab_09.jpg" alt="Persona: seller" loading="lazy" style=""></figure><figure class="fig t8" style="grid-column: 7 / 13; "><img class="im bd" src="../assets/img/work/ab_08.jpg" alt="Persona: buyer" loading="lazy" style=""></figure></div></section>
+<section class="wrap " style="padding-top: 120px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 6; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">Ideation</span></h2><p class="t8" style="grid-column: 1 / 6; margin: 0; font-size: 18px; line-height: 1.65; color: inherit">Five planned features.</p><ol class="t8" style="grid-column: 7 / 13; margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.6"><li style="margin: 0 0 10px">Discoverability through trending topics and art movement tags</li><li style="margin: 0 0 10px">Multiple presentation formats (memes, videos, manga)</li><li style="margin: 0 0 10px">A fan community where approved fan creations are catalogued with the original artwork</li><li style="margin: 0 0 10px">Personalized recommendations</li><li style="margin: 0 0 10px">Secure transactions using NFT technology for copyright and authenticity</li></ol><figure class="fig t8" style="grid-column: 1 / 13; "><img class="im bd" src="../assets/img/work/ab_10.jpg" alt="Low-fi prototype" loading="lazy" style=""></figure></div></section>
+<section class="wrap " style="padding-top: 120px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 6; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">UI</span></h2><p class="t8" style="grid-column: 7 / 13; margin: 0; font-size: 18px; line-height: 1.65; color: inherit">An art community app for emerging artists and collectors, with NFTs used to protect originality.</p><figure class="fig t8" style="grid-column: 1 / 13; "><img class="im cv" src="../assets/img/work/ab_16.jpg" alt="App design" loading="lazy" style="aspect-ratio: 21 / 9; "></figure><a href="https://vimeo.com/1042284422" target="_blank" rel="noopener" class="t8 bt" style="grid-column: 1 / 13; position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 32px; overflow: hidden; background: #202217"><img src="../assets/img/work/ab_16.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .8"><span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 88px; height: 88px; border-radius: 50%; background: #B9DA5F; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#202217"/></svg></span><span style="position: absolute; left: 24px; bottom: 24px; background: #FDFAF1; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700">Watch the video on Vimeo ↗</span></a></div></section>
+<section class="wrap" style="padding-top: 120px"><div class="g"><h2 class="t8 wig" style="grid-column: 1 / 13; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">Solutions</span></h2></div><div style="margin-top: 40px"><div class="g" style="row-gap: 20px; padding: 48px 0; border-top: 5px solid #202217">
+<span class="t4 num" style="grid-column: 1 / 3; color: #A5B9F4">01</span>
+<div class="t8" style="grid-column: 3 / 7; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #5970B0; text-transform: uppercase; letter-spacing: 0.08em">Idea</div><p style="margin: 0; font-size: 18px; line-height: 1.6">Discoverability through trending topics and art movement tags.</p></div>
+<div class="t8" style="grid-column: 7 / 13; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Solution</div><p style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">Topics and art movements</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Artwork is connected to discussion topics and art movements, so it is easier to find.</p></div>
+<figure class="fig t8" style="grid-column: 3 / 13; "><img class="im cv" src="../assets/img/work/ab_11.jpg" alt="Solution one screens" loading="lazy" style="aspect-ratio: 4 / 3; "></figure>
+</div><div class="g" style="row-gap: 20px; padding: 48px 0; border-top: 5px solid #202217">
+<span class="t4 num" style="grid-column: 1 / 3; color: #A5B9F4">02</span>
+<div class="t8" style="grid-column: 3 / 7; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #5970B0; text-transform: uppercase; letter-spacing: 0.08em">Idea</div><p style="margin: 0; font-size: 18px; line-height: 1.6">Multiple presentation formats (memes, videos, manga).</p></div>
+<div class="t8" style="grid-column: 7 / 13; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Solution</div><p style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">Engaging formats</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Artists can explain their work in more engaging formats (memes, videos, manga, etc.).</p></div>
+<figure class="fig t8" style="grid-column: 3 / 13; "><img class="im cv" src="../assets/img/work/ab_12.jpg" alt="Solution two screens" loading="lazy" style="aspect-ratio: 4 / 3; "></figure>
+</div><div class="g" style="row-gap: 20px; padding: 48px 0; border-top: 5px solid #202217">
+<span class="t4 num" style="grid-column: 1 / 3; color: #A5B9F4">03</span>
+<div class="t8" style="grid-column: 3 / 7; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #5970B0; text-transform: uppercase; letter-spacing: 0.08em">Idea</div><p style="margin: 0; font-size: 18px; line-height: 1.6">A fan community where approved fan creations are catalogued with the original artwork.</p></div>
+<div class="t8" style="grid-column: 7 / 13; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Solution</div><p style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">Fan creations and recreations</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Audiences can create their own interpretations of the artwork. Artists also learn what their fans like through fan art.</p></div>
+<figure class="fig t8" style="grid-column: 3 / 13; "><img class="im cv" src="../assets/img/work/ab_01.jpg" alt="Solution three screens" loading="lazy" style="aspect-ratio: 3 / 2; "></figure>
+</div><div class="g" style="row-gap: 20px; padding: 48px 0; border-top: 5px solid #202217">
+<span class="t4 num" style="grid-column: 1 / 3; color: #A5B9F4">04</span>
+<div class="t8" style="grid-column: 3 / 7; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #5970B0; text-transform: uppercase; letter-spacing: 0.08em">Idea</div><p style="margin: 0; font-size: 18px; line-height: 1.6">Secure transactions using NFT technology for copyright and authenticity.</p></div>
+<div class="t8" style="grid-column: 7 / 13; display: flex; flex-direction: column; gap: 10px"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Solution</div><p style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">Secure promotion and sales</p><p style="margin: 0; font-size: 18px; line-height: 1.6">With more ways to interpret their work, artists can promote and sell it securely.</p></div>
+<figure class="fig t8" style="grid-column: 3 / 13; "><img class="im cv" src="../assets/img/work/ab_02.jpg" alt="Store screens" loading="lazy" style="aspect-ratio: 4 / 3; "></figure>
+</div></div></section>
+</div>
+<section class="wrap" style="padding-top: 120px; padding-bottom: 120px"><div class="g">
+<a href="./" class="bt" style="grid-column: 1 / 13; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 40px; background: #B9DA5F; border-radius: 32px; color: #202217"><span style="font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 56px); line-height: 1">See all projects</span><span style="font-size: 40px">→</span></a>
+</div></section>
+<footer id="contact" style="background: #202217; color: #FDFAF1">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 40px">
+<div class="g" style="row-gap: 48px; align-items: center">
+<div class="t8" style="grid-column: 1 / 10; display: flex; flex-direction: column; gap: 20px">
+<h2 class="wig" style="margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.1; color: #FDFAF1"><span class="w">Hiring,</span> <span class="w">or</span> <span class="w">have</span> <span class="w">a</span> <span class="w">project</span> <span class="w">in</span> <span class="w">mind?</span> <span class="w">Let's</span> <span class="w">talk.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="bt bt-lime" href="mailto:irenexu07@gmail.com" style="background: #B9DA5F; color: #202217; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 16px">irenexu07@gmail.com</a>
+<a class="bt bt-line-light" href="https://www.linkedin.com/in/xu-you-11b284118/" style="border: 2px solid #FDFAF1; color: #FDFAF1; padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 16px">LinkedIn</a>
+</div>
+</div>
+<img class="t8" src="../assets/img/illustrations/star.svg" alt="" style="grid-column: 11 / 13; justify-self: end; width: 140px; height: 140px; filter: invert(1)">
+<p style="grid-column: 1 / 13; margin: 0; font-size: 14px; color: #FDFAF1; opacity: 0.85">© 2026 Yoyo Xu (You Xu 徐悠). All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -46,8 +46,20 @@
   /* ---------- Brand & Graphic / UI/UX switch (home) ---------- */
   var picks = document.querySelectorAll('[data-pick]');
   var tracks = document.querySelectorAll('[data-track]');
-  function setTrack(t) {
-    tracks.forEach(function (el) { el.hidden = el.getAttribute('data-track') !== t; });
+  var current = null;
+  function setTrack(t, animate) {
+    var from = current;
+    current = t;
+    tracks.forEach(function (el) {
+      var show = el.getAttribute('data-track') === t;
+      el.hidden = !show;
+      el.classList.remove('trk-l', 'trk-r');
+      if (show && animate && from && from !== t) {
+        void el.offsetWidth;
+        el.classList.add(t === 'ux' ? 'trk-r' : 'trk-l');
+      }
+    });
+    document.querySelectorAll('.tgi').forEach(function (i) { i.classList.toggle('r', t === 'ux'); });
     document.querySelectorAll('button.tgb[data-pick]').forEach(function (b) {
       var on = b.getAttribute('data-pick') === t;
       b.classList.toggle('on', on);
@@ -56,11 +68,32 @@
   }
   picks.forEach(function (el) {
     el.addEventListener('click', function (e) {
-      setTrack(el.getAttribute('data-pick'));
+      var pickT = el.getAttribute('data-pick');
+      setTrack(pickT, true);
+      try { localStorage.setItem('yx-track', pickT); } catch (err) {}
       if (el.tagName === 'A') { e.preventDefault(); goTo('work'); }
     });
   });
-  if (tracks.length && /[?&]track=ux\b/.test(location.search)) setTrack('ux');
+  if (tracks.length) {
+    var saved = null;
+    try { saved = localStorage.getItem('yx-track'); } catch (err) {}
+    var qm = /[?&](?:track|view)=(ux|brand)\b/.exec(location.search);
+    var first = qm ? qm[1] : saved;
+    if (first === 'ux' || first === 'brand') setTrack(first, false);
+    else current = 'brand';
+    if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
+  }
+
+  /* ---------- Loading cursor while moving to another page ---------- */
+  var root = document.documentElement;
+  window.addEventListener('pageshow', function () { root.classList.remove('yx-loading'); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(mailto:|tel:)/.test(h)) return;
+    root.classList.add('yx-loading');
+  });
 
   /* ---------- Tic-tac-toe (home hero) ---------- */
   var board = document.querySelector('.ttt');

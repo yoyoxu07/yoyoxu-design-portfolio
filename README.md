@@ -9,13 +9,17 @@ Plain HTML, CSS and a little JavaScript — no build step, ready for GitHub Page
 | --- | --- |
 | Home (hero with tic-tac-toe, selected work, values, about, contact) | `index.html` |
 | All work (filter by category) | `work/index.html` |
-| Project — Bingo Night School | `work/bingo-night-school.html` |
+| Project — Bingo Night School (Brand only) | `work/bingo-night-school.html` |
+| Project — O! Locals (Brand + UX Case Study) | `work/o-locals.html` |
+| Project — ArtBin (Brand + UX Case Study) | `work/artbin.html` |
+| Project — The Base (Brand + UX Case Study) | `work/the-base.html` |
 | Not found | `404.html` |
 
-The pages match the **v17** design on the canvas. Interactions live in `assets/js/site.js`.
+The pages match the **v24** design on the canvas. Interactions live in `assets/js/site.js`.
 
 ## Interactions
 
+- **Brand / UX Case Study chapters** — O! Locals, ArtBin and The Base have two chapters with a sliding switch. The choice is remembered across the site (`localStorage`); share `?track=ux` or `?track=brand` to open on a side.
 - **Track switch** — *Brand & Graphic* / *UI/UX* shows three featured projects for each track. The hero buttons pick a track too. Share `?track=ux` to open on UI/UX.
 - **Tic-tac-toe** — visitors play the flower against Yoyo's star, then "Play again" restores the illustrations.
 - **All work filter** — All, Brand, Graphic Design, UI/UX, Motion Graphics, Illustration, with live counts. Share `?cat=UI/UX` to open on a category.
@@ -28,10 +32,16 @@ The pages match the **v17** design on the canvas. Interactions live in `assets/j
 
 ## Still to add
 
-- [ ] **Allo font** — titles fall back to Nunito ExtraBold until the font file is added.
-- [ ] **Project images** — the covers are test images made from brand assets; The Base uses illustration placeholders.
+- [ ] **O! Locals** — role-specific gaps: issue 02 (local activities) text and image (`Group 249.png`), brand blurb.
+- [ ] **ArtBin / The Base** — a few `[ ]` placeholders (see the pages); The Base timeline and the Reconstruct feature.
+- [ ] **Videos** — O! Locals and ArtBin link out to Vimeo; embed them later if wanted.
+- [ ] **Bingo Night School** — only one chapter (Brand), no toggle.
 - [ ] **Photo**, **resume PDF** and **Tools** line in About.
-- [ ] More project pages (cards without a page say "Coming soon").
+- [ ] More project pages (cards without a page say "Coming soon"): BetterSleep, BRelief, The Horror Behind Films, Boundary Crossing Collective, Not Alone Inc., 2025 Logo Design.
+
+## Fonts
+
+Titles use **Allo** (SIL Open Font License 1.1, see `assets/fonts/Allo-OFL.txt`). Body text is Nunito, notes are Gochi Hand, both from Google Fonts.
 
 ## Publish with GitHub Pages
 
