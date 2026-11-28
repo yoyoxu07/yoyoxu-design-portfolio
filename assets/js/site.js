@@ -145,17 +145,14 @@
     function pick(b) {
       var free = [];
       b.forEach(function (v, i) { if (!v) free.push(i); });
-      var whos = ['O', 'X'];
-      for (var w = 0; w < 2; w++) {
-        for (var k = 0; k < free.length; k++) {
-          var t = b.slice(); t[free[k]] = whos[w];
-          if (winner(t)) return free[k];
-        }
+      // Friendly star: takes a win only sometimes, blocks only sometimes, otherwise plays anywhere.
+      function find(who) {
+        for (var k = 0; k < free.length; k++) { var t = b.slice(); t[free[k]] = who; if (winner(t)) return free[k]; }
+        return -1;
       }
-      if (!b[4]) return 4;
-      var corners = [0, 2, 6, 8].filter(function (i) { return !b[i]; });
-      var pool = corners.length && Math.random() < 0.7 ? corners : free;
-      return pool[Math.floor(Math.random() * pool.length)];
+      var w = find('O'); if (w >= 0 && Math.random() < 0.6) return w;
+      var blk = find('X'); if (blk >= 0 && Math.random() < 0.35) return blk;
+      return free[Math.floor(Math.random() * free.length)];
     }
     function render() {
       var w = bd ? winner(bd) : null;
