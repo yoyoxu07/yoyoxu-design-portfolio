@@ -57,6 +57,17 @@
     setTimeout(function () { goTo(arrive); }, 120);
   }
 
+  /* ---------- Burger menu on small screens ---------- */
+  (function () {
+    var bg = document.querySelector('[data-burger]'), nav = document.getElementById('hnav');
+    if (!bg || !nav) return;
+    function set(open) { nav.classList.toggle('open', open); bg.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    bg.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !(e.target.closest && e.target.closest('.bg'))) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 640) set(false); });
+  })();
+
   /* ---------- Brand & Graphic / UI/UX switch (home) ---------- */
   var picks = document.querySelectorAll('[data-pick]');
   var tracks = document.querySelectorAll('[data-track]');
