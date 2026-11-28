@@ -4,11 +4,8 @@
 
   /* ---------- Smooth, eased scroll to a section ---------- */
   var raf = 0;
-  function goTo(id) {
-    var el = document.getElementById(id);
-    if (!el) return;
+  function scrollToY(end) {
     var start = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var end = el.getBoundingClientRect().top + start;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) { window.scrollTo(0, end); return; }
     var dist = end - start;
@@ -22,6 +19,23 @@
       if (t < 1) raf = requestAnimationFrame(step);
     }
     raf = requestAnimationFrame(step);
+  }
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    scrollToY(el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0));
+  }
+  // Project pages: the chapter switch floats at the top while reading; after switching, start again from where it sits under the cover.
+  function toChapterStart() {
+    var s = document.getElementById('chstart');
+    if (!s) return;
+    var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var y = s.getBoundingClientRect().top + cur + 40;
+    if (cur > y + 2) scrollToY(y);
+  }
+  var chsw = document.querySelector('.chsw');
+  if (chsw && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { chsw.classList.toggle('stuck', e[0].intersectionRatio < 1); }, { threshold: [1] }).observe(chsw);
   }
   // Stop the animation if the visitor scrolls themselves.
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
@@ -72,6 +86,7 @@
       setTrack(pickT, true);
       try { localStorage.setItem('yx-track', pickT); } catch (err) {}
       if (el.tagName === 'A') { e.preventDefault(); goTo('work'); }
+      if (el.tagName === 'BUTTON') toChapterStart();
     });
   });
   if (tracks.length) {

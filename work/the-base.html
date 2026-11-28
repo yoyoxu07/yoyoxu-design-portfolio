@@ -36,6 +36,12 @@ html,body{overflow-x:clip}
 .bt-ink:hover{background:#B9DA5F !important;color:#667930 !important;box-shadow:0 4px 0 var(--sh)}.bt-line:hover{background:#202217 !important;color:#FDFAF1 !important}.bt-line-light:hover{background:#FDFAF1 !important;color:#202217 !important}
 footer .bt,.dk .bt{--sh:#FDFAF1}
 @media (prefers-reduced-motion: reduce){.bt,.bt:hover{transition:none;transform:none}}
+.chsw{position:sticky;top:-1px;z-index:20;padding-top:17px;pointer-events:none}
+.chrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-bottom:16px}
+.chrow>*{pointer-events:auto}
+.chnote{margin:0;font-family:'Gochi Hand',cursive;font-size:24px;color:#667930;transform:rotate(-2deg);transition:opacity .2s}
+.chsw .tgw{transition:box-shadow .25s ease}.chsw.stuck .tgw{box-shadow:0 10px 28px rgba(32,34,23,.22)}.chsw.stuck .chnote{opacity:0;pointer-events:none}
+@media (max-width:767px){.chrow{flex-wrap:nowrap;justify-content:flex-end}.chnote{display:none}}
 .tgw{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:2px solid #202217;border-radius:999px;background:#FDFAF1}
 .tgi{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 12px) / 2);border-radius:999px;background:#B9DA5F;transition:transform .45s cubic-bezier(.4,0,.2,1)}.tgi.r{transform:translateX(calc(100% + 4px))}
 .tgb{all:unset;position:relative;z-index:1;text-align:center;white-space:nowrap;padding:12px 22px;border-radius:999px;font:700 16px 'Nunito',sans-serif;color:#202217;transition:background-color .2s}.tgb:hover{background:rgba(243,239,226,.8)}.tgb.on:hover{background:transparent}
@@ -45,7 +51,7 @@ footer .bt,.dk .bt{--sh:#FDFAF1}
 .ph{background:#F3EFE2;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-size:15px;font-weight:700;color:#6B6D5F;border:2px dashed #E6E1D0}
 .dk .ph{background:#2c2f22;border-color:#3d4130;color:#E6E1D0}
 .num{font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800;font-size:clamp(56px,8vw,120px);line-height:.9}
-@media (max-width:1199px){.chsw{position:static !important}}
+
 @media (prefers-reduced-motion: reduce){.tgi{transition:none}.trk-l,.trk-r{animation:none}}
 @font-face{font-family:'Allo';font-weight:800;font-style:normal;font-display:swap;src:url(../assets/img/../fonts/Allo-ExtraBold.woff2) format('woff2')}
 .im{display:block;width:100%;height:auto;border-radius:24px}.im.bd{border:2px solid #E6E1D0;background:#fff}.im.cv{height:100%;object-fit:cover}
@@ -119,9 +125,10 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <section class="wrap" style="padding-top: 32px"><div class="g">
 <div style="grid-column: 1 / 13; height: 640px; background: #A5B9F4; border-radius: 32px; position: relative; overflow: hidden"><img src="../assets/img/work/tb_00.jpg" alt="The Base cover" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
 </div></section>
-<section class="wrap chsw" aria-label="Choose a chapter" style="padding-top: 56px; position: sticky; top: 0; z-index: 5">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 16px 0; background: #FDFAF1">
-<p style="margin: 0; font-family: 'Gochi Hand', cursive; font-size: 24px; color: #667930; transform: rotate(-2deg)">two ways to read this project →</p>
+<div id="chstart" aria-hidden="true" style="height: 56px"></div>
+<section class="wrap chsw" aria-label="Choose a chapter">
+<div class="chrow">
+<p class="chnote">two ways to read this project →</p>
 <div role="group" aria-label="Choose a chapter" class="tgw">
 <span class="tgi" aria-hidden="true"></span>
 <button type="button" class="tgb on" aria-pressed="true" data-pick="brand">Brand</button>
