@@ -37,6 +37,11 @@
   if (chsw && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { chsw.classList.toggle('stuck', e[0].intersectionRatio < 1); }, { threshold: [1] }).observe(chsw);
   }
+  // Desktop: the big Brand / UX cards sit under the cover; the small switch only floats in once they have scrolled away.
+  var trk = document.querySelector('.trk');
+  if (trk && chsw && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { chsw.classList.toggle('trkgone', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(trk);
+  }
   // Stop the animation if the visitor scrolls themselves.
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, function () { cancelAnimationFrame(raf); }, { passive: true });
@@ -85,7 +90,7 @@
       }
     });
     document.querySelectorAll('.tgi').forEach(function (i) { i.classList.toggle('r', t === 'ux'); });
-    document.querySelectorAll('button.tgb[data-pick]').forEach(function (b) {
+    document.querySelectorAll('button.tgb[data-pick], button.tcard[data-pick]').forEach(function (b) {
       var on = b.getAttribute('data-pick') === t;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
