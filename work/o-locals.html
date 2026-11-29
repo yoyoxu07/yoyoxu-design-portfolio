@@ -41,7 +41,6 @@ footer .bt,.dk .bt{--sh:#FDFAF1}
 .chrow>*{pointer-events:auto}
 .chnote{margin:0;font-family:'Gochi Hand',cursive;font-size:24px;color:#667930;transform:rotate(-2deg);transition:opacity .2s}
 .chsw .tgw{transition:box-shadow .25s ease}.chsw.stuck .tgw{box-shadow:0 10px 28px rgba(32,34,23,.22)}.chsw.stuck .chnote{opacity:0;pointer-events:none}
-@media (max-width:767px){.chrow{flex-wrap:nowrap;justify-content:flex-end}.chnote{display:none}}
 .tgw{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:2px solid #202217;border-radius:999px;background:#FDFAF1}
 .tgi{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 12px) / 2);border-radius:999px;background:#B9DA5F;transition:transform .45s cubic-bezier(.4,0,.2,1)}.tgi.r{transform:translateX(calc(100% + 4px))}
 .tgb{all:unset;position:relative;z-index:1;text-align:center;white-space:nowrap;padding:12px 22px;border-radius:999px;font:700 16px 'Nunito',sans-serif;color:#202217;transition:background-color .2s}.tgb:hover{background:rgba(243,239,226,.8)}.tgb.on:hover{background:transparent}
@@ -73,6 +72,8 @@ header.wrap{position:relative;z-index:40}
 .hd nav.hnav .bt{margin:6px 0 0 !important;text-align:center;padding:16px !important;font-size:18px !important}
 }
 @media (prefers-reduced-motion: reduce){.hd nav.hnav.open{animation:none}.hd .bg span{transition:none}}
+@media (max-width:767px){.hero{height:auto !important;aspect-ratio:4/3}}
+@media (max-width:767px){.chrow{flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:flex-start !important;gap:12px !important}.chrow .tgw{order:1;width:100%;box-sizing:border-box}.chrow .chnote{display:block !important;order:2;text-align:center;font-size:22px}}
 .hd{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.hd>*{grid-column:auto !important}.hd nav{flex-wrap:nowrap !important}@media (max-width:560px){.hd nav a{padding:10px 8px !important}.hd nav .bt{margin-left:4px !important;padding:10px 14px !important}}
 </style>
 <style>[hidden]{display:none !important}html,body{overflow-x:clip}
@@ -141,7 +142,7 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <div class="g" style="margin-top: 28px; border-top: 5px solid #202217; border-bottom: 5px solid #202217"><div class="t4" style="grid-column: 1 / 4; padding: 20px 0"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Role</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">Brand designer, UI/UX designer, motion graphic designer</div></div><div class="t4 rule" style="grid-column: 4 / 7; padding: 20px 0 20px 24px; border-left: 5px solid #202217"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Team</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">Solo project</div></div><div class="t4 rule" style="grid-column: 7 / 10; padding: 20px 0 20px 24px; border-left: 5px solid #202217"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Timeline</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">UI/UX Jan 2022 (3 months) · Motion Mar 2022 (1 month) · Branding May 2023 (1 month)</div></div><div class="t4 rule" style="grid-column: 10 / 13; padding: 20px 0 20px 24px; border-left: 5px solid #202217"><div class="" style="font-size: 13px; font-weight: 700; color: #667930; text-transform: uppercase; letter-spacing: 0.08em">Deliverables</div><div style="font-size: 16px; line-height: 1.45; margin-top: 6px">Brand, mascot, motion video, app</div></div></div>
 </section>
 <section class="wrap" style="padding-top: 32px"><div class="g">
-<div style="grid-column: 1 / 13; height: 640px; background: #A5B9F4; border-radius: 32px; position: relative; overflow: hidden"><img src="../assets/img/work/ol_00.jpg" alt="O! Locals cover" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+<div class="hero" style="grid-column: 1 / 13; height: 640px; background: #A5B9F4; border-radius: 32px; position: relative; overflow: hidden"><img src="../assets/img/work/ol_00.jpg" alt="O! Locals cover" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
 </div></section>
 <div id="chstart" aria-hidden="true" style="height: 56px"></div>
 <section class="wrap chsw" aria-label="Choose a chapter">
