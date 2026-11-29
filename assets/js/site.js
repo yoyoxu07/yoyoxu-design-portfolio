@@ -259,7 +259,7 @@
         ch.classList.toggle('on', on);
         ch.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      count.textContent = n + (n === 1 ? ' project' : ' projects');
+      if (count) count.textContent = n + (n === 1 ? ' project' : ' projects');
     }
     chips.forEach(function (ch) {
       ch.addEventListener('click', function () { filter(ch.getAttribute('data-cat')); });
