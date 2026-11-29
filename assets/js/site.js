@@ -267,4 +267,13 @@
     var q = new URLSearchParams(location.search).get('cat');
     if (q) filter(q);
   }
+
+  /* ---------- Back to top (project pages) ---------- */
+  var btt = document.querySelector('.btt');
+  if (btt) {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var upd = function () { btt.classList.toggle('hide', (window.pageYOffset || document.documentElement.scrollTop || 0) < 500); };
+    upd(); window.addEventListener('scroll', upd, { passive: true });
+    btt.addEventListener('click', function (e) { e.preventDefault(); if (still) window.scrollTo(0, 0); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
 })();
