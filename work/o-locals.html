@@ -74,22 +74,24 @@ header.wrap{position:relative;z-index:40}
 @media (prefers-reduced-motion: reduce){.hd nav.hnav.open{animation:none}.hd .bg span{transition:none}}
 @media (max-width:767px){.hero{height:auto !important;aspect-ratio:4/3}}
 @media (max-width:767px){.chrow{flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:flex-start !important;gap:12px !important}.chrow .tgw{order:1;width:100%;box-sizing:border-box}.chrow .chnote{display:block !important;order:2;text-align:center;font-size:22px}}
-@media (min-width:768px){.trk{display:block !important}.chsw{padding-top:0 !important}.chsw .chrow{height:0;padding:0 !important;overflow:visible;position:relative}.chsw .chnote{display:none !important}.chsw .tgw{position:absolute;top:17px;right:0;box-shadow:0 10px 28px rgba(32,34,23,.22);opacity:0;transform:translateY(-12px);pointer-events:none !important;transition:opacity .25s,transform .25s}.chsw.trkgone .tgw{opacity:1;transform:none;pointer-events:auto !important}}
-.trk{display:none;padding-top:8px;padding-bottom:8px}
+[hidden]{display:none !important}
+.tks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 8px;border:2px solid #202217;border-radius:999px;background:#FDFAF1;color:#202217 !important;font:700 13px/1.2 'Nunito',sans-serif;white-space:nowrap;transition:background-color .2s,transform .2s}
+.tk:hover{background:#F3EFE2;transform:translateY(-1px)}
+.tk:focus-visible{outline:3px solid #5970B0;outline-offset:2px}
+.tk i{width:12px;height:12px;border-radius:50%;border:1.5px solid #202217;flex:none;box-sizing:border-box}
+.tk.b i{background:#B9DA5F}.tk.u i{background:#A5B9F4}
+.tk.off{pointer-events:none;cursor:default}
+
 .trknote{margin:0 0 10px;font-family:'Gochi Hand',cursive;font-size:26px;color:#667930;transform:rotate(-2deg);transform-origin:left}
-.trkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.tcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;padding:28px 32px;border:2px solid #202217;border-radius:28px;background:#FDFAF1;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background-color .25s,box-shadow .25s}
-.tcard:hover{transform:translateY(-4px);box-shadow:0 8px 0 #202217}
-.tcard:focus-visible{outline:3px solid #5970B0;outline-offset:3px}
-.tcard.tl.on{background:#B9DA5F}.tcard.tr.on{background:#A5B9F4}
-.tc-k{font:700 13px 'Nunito',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#667930}.tcard.on .tc-k{color:#202217}
-.tc-t{font:800 clamp(26px,3.2vw,44px)/1.05 'Allo','Nunito',sans-serif;color:#202217}
-.tc-d{font:400 17px/1.5 'Nunito',sans-serif;color:#202217;max-width:34ch}
-.tc-s{margin-top:auto;padding-top:10px;font:700 15px 'Nunito',sans-serif;color:#202217}
-.tc-read{display:none}.tcard.on .tc-read{display:inline}.tcard.on .tc-go{display:none}
 .cta{display:flex;flex-direction:column;align-items:center;gap:6px}
 .cta .trknote{transform:rotate(-2deg);margin:0}
-@media (max-width:1199px){.tcard{padding:22px 24px}}
+.tgw .tgb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:11px 20px}
+.tgt{font:800 16px 'Nunito',sans-serif}
+.tgc{display:none;font:600 13px 'Nunito',sans-serif;color:#4a4c3f;max-height:20px;overflow:hidden;transition:max-height .25s,opacity .25s}
+.tgi{transition:transform .45s cubic-bezier(.4,0,.2,1),background-color .3s}.tgi.r{background:#A5B9F4}
+@media (min-width:1100px){.chsw .tgw{width:min(66%,780px)}.tgt{font-size:20px}.tgc{display:block}.chsw.stuck .tgc{max-height:0;opacity:0}}
+@media (max-width:767px){.tgc{display:none !important}}
 .hd{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.hd>*{grid-column:auto !important}.hd nav{flex-wrap:nowrap !important}@media (max-width:560px){.hd nav a{padding:10px 8px !important}.hd nav .bt{margin-left:4px !important;padding:10px 14px !important}}
 </style>
 <style>[hidden]{display:none !important}html,body{overflow-x:clip}
@@ -151,7 +153,7 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <section class="wrap" style="padding-top: 40px">
 <div class="g" style="row-gap: 28px">
 <a href="./" class="t4" style="grid-column: 1 / 7; font-size: 14px; font-weight: 700; color: #667930">← All work</a>
-<span class="t4" style="grid-column: 7 / 13; justify-self: end; font-size: 14px; font-weight: 700">Brand · UI/UX · Motion Graphics</span>
+<div class="t4 tks" style="grid-column: 7 / 13; justify-self: end; justify-content: flex-end"><button type="button" class="tk b" data-pick="brand" data-jump><i></i>Brand</button><button type="button" class="tk u" data-pick="ux" data-jump><i></i>UX case study</button></div>
 <h1 class="wig" style="grid-column: 1 / 13; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.01em"><span class="w">O!</span> <span class="w">Locals</span></h1>
 <p class="t8" style="grid-column: 1 / 9; margin: 0; font-size: 22px; line-height: 1.5">Make the retirement experience more fun and meaningful.</p>
 </div>
@@ -161,17 +163,13 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <div class="hero" style="grid-column: 1 / 13; height: 640px; background: #A5B9F4; border-radius: 32px; position: relative; overflow: hidden"><img src="../assets/img/work/ol_00.jpg" alt="O! Locals cover" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
 </div></section>
 <div id="chstart" aria-hidden="true" style="height: 56px"></div>
-<section class="wrap trk" aria-label="Choose how to read this project"><p class="trknote">two ways to read this project ↓</p><div class="trkg">
-<button type="button" class="tcard tl on" aria-pressed="true" data-pick="brand"><span class="tc-k">01 · The visuals</span><span class="tc-t">Brand</span><span class="tc-d">Logo, colour, posters, billboards and a motion piece for the brand.</span><span class="tc-s"><span class="tc-read">Reading now</span><span class="tc-go">Read →</span></span></button>
-<button type="button" class="tcard tr" aria-pressed="false" data-pick="ux"><span class="tc-k">02 · The thinking</span><span class="tc-t">UX Case Study</span><span class="tc-d">Research, personas, user flow and the UI behind the app for retirees.</span><span class="tc-s"><span class="tc-read">Reading now</span><span class="tc-go">Read →</span></span></button>
-</div></section>
 <section class="wrap chsw" aria-label="Choose a chapter">
 <div class="chrow">
 <p class="chnote">two ways to read this project →</p>
 <div role="group" aria-label="Choose a chapter" class="tgw">
 <span class="tgi" aria-hidden="true"></span>
-<button type="button" class="tgb on" aria-pressed="true" data-pick="brand">Brand</button>
-<button type="button" class="tgb" aria-pressed="false" data-pick="ux">UX Case Study</button>
+<button type="button" class="tgb on" aria-pressed="true" data-pick="brand"><span class="tgt">Brand</span><span class="tgc">Logo, posters, billboards, motion</span></button>
+<button type="button" class="tgb" aria-pressed="false" data-pick="ux"><span class="tgt">UX Case Study</span><span class="tgc">Research, flow, UI for the app</span></button>
 </div></div></section>
 <div class="" data-track="brand">
 <section class="wrap " style="padding-top: 88px"><div class="g" style="row-gap: 24px"><h2 class="t8 wig" style="grid-column: 1 / 6; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; color: #202217"><span class="w">The</span> <span class="w">brand</span></h2><p class="t8" style="grid-column: 7 / 13; margin: 0; font-size: 18px; line-height: 1.65; color: inherit">O! Locals is a Chinese social app for retired older adults. It helps them use their free time well and meet people in their community through free or low-cost events and classes.</p></div></section>

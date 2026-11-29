@@ -26,21 +26,16 @@
     scrollToY(el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0));
   }
   // Project pages: the chapter switch floats at the top while reading; after switching, start again from where it sits under the cover.
-  function toChapterStart() {
+  function toChapterStart(force) {
     var s = document.getElementById('chstart');
     if (!s) return;
     var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
     var y = s.getBoundingClientRect().top + cur + 40;
-    if (cur > y + 2) scrollToY(y);
+    if (force || cur > y + 2) scrollToY(y);
   }
   var chsw = document.querySelector('.chsw');
   if (chsw && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (e) { chsw.classList.toggle('stuck', e[0].intersectionRatio < 1); }, { threshold: [1] }).observe(chsw);
-  }
-  // Desktop: the big Brand / UX cards sit under the cover; the small switch only floats in once they have scrolled away.
-  var trk = document.querySelector('.trk');
-  if (trk && chsw && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { chsw.classList.toggle('trkgone', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(trk);
   }
   // Stop the animation if the visitor scrolls themselves.
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
@@ -59,7 +54,9 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
     history.replaceState(null, '', location.pathname + location.hash);
-    setTimeout(function () { goTo(arrive); }, 120);
+    setTimeout(function () {
+      if (arrive === 'chstart') { var cs = document.getElementById('chstart'); scrollToY(cs.getBoundingClientRect().top + (window.pageYOffset || 0) + 40); } else goTo(arrive);
+    }, 120);
   }
 
   /* ---------- Burger menu on small screens ---------- */
@@ -102,7 +99,7 @@
       setTrack(pickT, true);
       try { localStorage.setItem('yx-track', pickT); } catch (err) {}
       if (el.tagName === 'A') { e.preventDefault(); goTo('work'); }
-      if (el.tagName === 'BUTTON') toChapterStart();
+      if (el.tagName === 'BUTTON') toChapterStart(el.hasAttribute('data-jump'));
     });
   });
   if (tracks.length) {

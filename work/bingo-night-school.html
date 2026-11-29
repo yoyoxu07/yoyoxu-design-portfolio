@@ -69,6 +69,14 @@ header.wrap{position:relative;z-index:40}
 @media (prefers-reduced-motion: reduce){.hd nav.hnav.open{animation:none}.hd .bg span{transition:none}}
 @media (max-width:767px){.hero{height:auto !important;aspect-ratio:4/3}}
 @media (max-width:767px){.chrow{flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;justify-content:flex-start !important;gap:12px !important}.chrow .tgw{order:1;width:100%;box-sizing:border-box}.chrow .chnote{display:block !important;order:2;text-align:center;font-size:22px}}
+[hidden]{display:none !important}
+.tks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 8px;border:2px solid #202217;border-radius:999px;background:#FDFAF1;color:#202217 !important;font:700 13px/1.2 'Nunito',sans-serif;white-space:nowrap;transition:background-color .2s,transform .2s}
+.tk:hover{background:#F3EFE2;transform:translateY(-1px)}
+.tk:focus-visible{outline:3px solid #5970B0;outline-offset:2px}
+.tk i{width:12px;height:12px;border-radius:50%;border:1.5px solid #202217;flex:none;box-sizing:border-box}
+.tk.b i{background:#B9DA5F}.tk.u i{background:#A5B9F4}
+.tk.off{pointer-events:none;cursor:default}
 .hd{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.hd>*{grid-column:auto !important}.hd nav{flex-wrap:nowrap !important}@media (max-width:560px){.hd nav a{padding:10px 8px !important}.hd nav .bt{margin-left:4px !important;padding:10px 14px !important}}
 </style>
 <style>[hidden]{display:none !important}html,body{overflow-x:clip}
@@ -130,7 +138,7 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <section class="wrap" style="padding-top: 40px">
 <div class="g" style="row-gap: 28px">
 <a href="./" class="t4" style="grid-column: 1 / 7; font-size: 14px; font-weight: 700; color: #667930">← All work</a>
-<span class="t4" style="grid-column: 7 / 13; justify-self: end; font-size: 14px; font-weight: 700">Brand · Graphic Design</span>
+<div class="t4 tks" style="grid-column: 7 / 13; justify-self: end; justify-content: flex-end"><span class="tk b off" ><i></i>Brand</span></div>
 <h1 class="wig" style="grid-column: 1 / 13; margin: 0; font-family: 'Allo', 'Nunito', sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.01em"><span class="w">Bingo</span> <span class="w">Night</span> <span class="w">School</span></h1>
 <p class="t8" style="grid-column: 1 / 9; margin: 0; font-size: 22px; line-height: 1.5">A playful brand and mascot duo for a Shanghai night school where learning is fun and social.</p>
 </div>
