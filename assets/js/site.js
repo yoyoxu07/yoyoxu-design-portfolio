@@ -99,7 +99,7 @@
       setTrack(pickT, true);
       try { localStorage.setItem('yx-track', pickT); } catch (err) {}
       if (el.tagName === 'A') { e.preventDefault(); goTo('work'); }
-      if (el.tagName === 'BUTTON') toChapterStart(el.hasAttribute('data-jump'));
+      if (el.tagName === 'BUTTON') { if (el.hasAttribute('data-jump')) scrollToY(0); else toChapterStart(false); }
     });
   });
   if (tracks.length) {
