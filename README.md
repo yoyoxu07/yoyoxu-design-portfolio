@@ -15,7 +15,7 @@ Plain HTML, CSS and a little JavaScript — no build step, ready for GitHub Page
 | Project — The Base (Brand + UX Case Study) | `work/the-base.html` |
 | Not found | `404.html` |
 
-The pages match the **v55** design on the canvas. Interactions live in `assets/js/site.js`.
+The pages match the **v56** design on the canvas. Interactions live in `assets/js/site.js`.
 
 ## Interactions
 
