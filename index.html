@@ -136,8 +136,8 @@ footer .cpy{background:var(--acc) !important}
 .hlc{font-family:'Allo','Nunito',sans-serif;font-weight:800;color:#202217;margin-left:8px}
 .yx-wipe{position:fixed;inset:0;z-index:9000;pointer-events:none;display:flex;align-items:center;justify-content:center;font-family:'Allo','Nunito',sans-serif;font-weight:800;font-size:clamp(48px,9vw,140px);color:#202217;animation:yxw .95s cubic-bezier(.7,0,.25,1) forwards}
 @keyframes yxw{0%{clip-path:inset(0 100% 0 0)}42%{clip-path:inset(0 0 0 0)}58%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
-.vcur{position:fixed;left:0;top:0;z-index:8000;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:var(--acc);color:#202217;display:flex;align-items:center;justify-content:center;font:800 17px 'Nunito',sans-serif;pointer-events:none;opacity:0;scale:.5;transition:opacity .3s ease,scale .35s cubic-bezier(.2,.8,.2,1)}
-.vcur.on{opacity:1;scale:1}
+.vcur{position:fixed;left:0;top:0;z-index:8000;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:var(--acc);color:#202217;display:flex;align-items:center;justify-content:center;font:800 17px 'Nunito',sans-serif;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.vcur.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.has-vc [data-hl] .fr,.has-vc [data-hl] .fr *{cursor:none !important}}
 .so{grid-column:1/-1;margin:0;font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(56px,min(9vw,13svh),170px);line-height:1;letter-spacing:-.01em;color:#FDFAF1}
 .so span{background:var(--acc);color:#202217;border-radius:.18em;padding:0 .12em;display:inline-block;transform:rotate(-3deg)}
