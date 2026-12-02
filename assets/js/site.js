@@ -74,9 +74,28 @@
   var picks = document.querySelectorAll('[data-pick]');
   var tracks = document.querySelectorAll('[data-track]');
   var current = null;
+  var yxr = document.querySelector('.yxr');
+  function wipe(ux) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    var w = document.createElement('div'); w.className = 'yx-wipe'; w.setAttribute('aria-hidden', 'true');
+    w.style.background = ux ? '#A5B9F4' : '#B9DA5F'; w.textContent = ux ? 'UI/UX' : 'Brand & Graphic';
+    document.body.appendChild(w); setTimeout(function () { w.remove(); }, 1000);
+    return true;
+  }
   function setTrack(t, animate) {
     var from = current;
+    if (yxr && animate && from && from !== t && wipe(t === 'ux')) {
+      current = t;
+      setTimeout(function () { current = from; applyTrack(t, false); }, 380);
+      return;
+    }
+    applyTrack(t, animate);
+  }
+  function applyTrack(t, animate) {
+    var from = current;
     current = t;
+    if (yxr) yxr.classList.toggle('t-ux', t === 'ux');
+    if (window.yxObserve) setTimeout(window.yxObserve, 50);
     tracks.forEach(function (el) {
       var show = el.getAttribute('data-track') === t;
       el.hidden = !show;
@@ -111,6 +130,42 @@
     else current = 'brand';
     if (qm) { try { localStorage.setItem('yx-track', qm[1]); } catch (err) {} }
   }
+
+
+  /* ---------- Home extras: live clock, reveal, View cursor, copy email, back to top ---------- */
+  (function () {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var clk = document.querySelectorAll('.live b');
+    if (clk.length) {
+      var tick = function () { try { var s = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); clk.forEach(function (b) { b.textContent = s; }); } catch (e) {} };
+      tick(); setInterval(tick, 15000);
+    }
+    var frs = document.querySelectorAll('[data-hl] .fr');
+    if (frs.length && 'IntersectionObserver' in window && !still) {
+      document.documentElement.classList.add('yx-rv');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+      window.yxObserve = function () { document.querySelectorAll('[data-hl] .fr:not(.seen)').forEach(function (el) { io.observe(el); }); };
+      window.yxObserve();
+    }
+    if (frs.length && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !still) {
+      var c = document.createElement('div'); c.className = 'vcur'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span>View</span>';
+      (document.querySelector('.yxr') || document.body).appendChild(c); document.documentElement.classList.add('has-vc');
+      var x = -200, y = -200, tx = -200, ty = -200, on = false;
+      (function loop() { x += (tx - x) * 0.3; y += (ty - y) * 0.3; c.style.transform = 'translate(' + x + 'px,' + y + 'px)'; requestAnimationFrame(loop); })();
+      document.addEventListener('mousemove', function (e) {
+        tx = e.clientX; ty = e.clientY;
+        var o = !!(e.target.closest && e.target.closest('[data-hl] .fr'));
+        if (o !== on) { on = o; c.classList.toggle('on', o); c.firstChild.style.setProperty('--vs', o ? 1 : 0); }
+      }, { passive: true });
+    }
+    document.querySelectorAll('button.cpy').forEach(function (btn) {
+      var lab = btn.querySelector('span') || btn, orig = lab.textContent, em = 'irenexu07@gmail.com', t = 0;
+      function ok() { lab.textContent = 'Copied! ✓'; clearTimeout(t); t = setTimeout(function () { lab.textContent = orig; }, 1800); }
+      function fb() { var a = document.createElement('textarea'); a.value = em; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { location.href = 'mailto:' + em; } a.remove(); }
+      btn.addEventListener('click', function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(em).then(ok, fb); else fb(); });
+    });
+    document.querySelectorAll('button.btop').forEach(function (b) { b.addEventListener('click', function () { cancelAnimationFrame(raf); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); }); });
+  })();
 
   /* ---------- First visit: logo + a quick tic-tac-toe, then the logo shrinks into the header and the page slides up ---------- */
   // Hand-off: the game fades out while the logo shrinks into the header logo's spot.
