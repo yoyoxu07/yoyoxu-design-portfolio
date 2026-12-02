@@ -141,7 +141,8 @@
       var on = false;
       document.addEventListener('mousemove', function (e) {
         c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-        var o = !!(e.target.closest && e.target.closest('[data-hl] .fr'));
+        var art = e.target.closest && e.target.closest('[data-hl]'), o = false;
+        if (art) { var l = 1e9, t = 1e9, r = -1e9, bt = -1e9; art.querySelectorAll('.fr').forEach(function (el) { var q = el.getBoundingClientRect(); if (q.width) { l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); bt = Math.max(bt, q.bottom); } }); o = e.clientX >= l && e.clientX <= r && e.clientY >= t && e.clientY <= bt; }
         if (o !== on) { on = o; if (o) { var r = document.querySelector('.yxr'); c.style.background = r ? getComputedStyle(r).getPropertyValue('--acc') : '#B9DA5F'; } c.classList.toggle('on', o); }
       }, { passive: true });
       document.addEventListener('mouseleave', function () { on = false; c.classList.remove('on'); });
