@@ -75,20 +75,8 @@
   var tracks = document.querySelectorAll('[data-track]');
   var current = null;
   var yxr = document.querySelector('.yxr');
-  function wipe(ux) {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    var w = document.createElement('div'); w.className = 'yx-wipe'; w.setAttribute('aria-hidden', 'true');
-    w.style.background = ux ? '#A5B9F4' : '#B9DA5F'; w.textContent = ux ? 'UI/UX' : 'Brand & Graphic';
-    document.body.appendChild(w); setTimeout(function () { w.remove(); }, 1000);
-    return true;
-  }
   function setTrack(t, animate) {
     var from = current;
-    if (yxr && animate && from && from !== t && wipe(t === 'ux')) {
-      current = t;
-      setTimeout(function () { current = from; applyTrack(t, false); }, 380);
-      return;
-    }
     applyTrack(t, animate);
   }
   function applyTrack(t, animate) {
@@ -184,8 +172,9 @@
       yxIntroFinish(el, document.querySelector('header img'), lift);
     }
     function ready() { setTimeout(go, Math.max(0, PLAY - (performance.now() - t0))); }
-    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });
-    setTimeout(lift, 8000);
+    if (document.readyState !== 'loading') ready(); else document.addEventListener('DOMContentLoaded', ready, { once: true });
+    setTimeout(go, 6000);
+    setTimeout(lift, 9000);
   })();
 
   /* ---------- Page transition: drift out, loading cursor, then the next page floats in ---------- */
