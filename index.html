@@ -70,7 +70,7 @@ a{color:#202217;text-decoration:none}a:hover{color:#667930}
 .bt-ink:hover{background:#B9DA5F !important;color:#667930 !important;box-shadow:0 4px 0 var(--sh)}.bt-line:hover{background:#202217 !important;color:#FDFAF1 !important}.bt-line-light:hover{background:#FDFAF1 !important;color:#202217 !important}
 footer .bt,.dk .bt{--sh:#FDFAF1}
 @media (prefers-reduced-motion: reduce){.bt,.bt:hover{transition:none;transform:none}}
-[data-hl] .fr{transition:background-color .35s}[data-hl]:hover .fr{background:var(--hov)}
+[data-hl]{cursor:pointer}[data-hl] .fr{transition:background-color .35s}[data-hl]:hover .fr{background:var(--hov)}
 [data-hl] h3 .w{background:linear-gradient(var(--hov),var(--hov)) no-repeat 0 88%/0% 32%;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}[data-hl]:hover h3 .w{background-size:100% 32%}
 [data-hl] .fr img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}[data-hl] .fr:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion: reduce){[data-hl] .fr,[data-hl] h3 .w,[data-hl] .fr img{transition:none}}
@@ -128,7 +128,7 @@ header.wrap{position:relative;z-index:40}
 .vcur{position:fixed;left:0;top:0;z-index:8000;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:var(--acc);color:#202217;display:flex;align-items:center;justify-content:center;font:800 17px 'Nunito',sans-serif;pointer-events:none;opacity:0;transition:opacity .3s ease}
 .vcur.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.vpb{display:none !important}}
-@media (hover:hover) and (pointer:fine){.has-vc [data-hl] .fr,.has-vc [data-hl] .fr *{cursor:none !important}}
+@media (hover:hover) and (pointer:fine){.has-vc [data-hl],.has-vc [data-hl] *{cursor:none !important}}
 @media (min-width:768px) and (max-width:1199px){.g>.pfb{grid-column:1/4 !important}.g>.abt{grid-column:4/-1 !important;gap:20px !important}.g>.abt h2{font-size:52px !important}.pfb .stk{width:76px !important;height:auto !important;right:-10px !important;bottom:-14px !important}}@media (max-width:767px){.g>.pfb{width:72%;justify-self:center}}
 </style>
 <style>[hidden]{display:none !important}html,body{overflow-x:clip}

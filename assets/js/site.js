@@ -130,11 +130,17 @@
       document.addEventListener('mousemove', function (e) {
         c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
         var art = e.target.closest && e.target.closest('[data-hl]'), o = false;
-        if (art) { var l = 1e9, t = 1e9, r = -1e9, bt = -1e9; art.querySelectorAll('.fr').forEach(function (el) { var q = el.getBoundingClientRect(); if (q.width) { l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); bt = Math.max(bt, q.bottom); } }); o = e.clientX >= l && e.clientX <= r && e.clientY >= t && e.clientY <= bt; }
+        o = !!art;
         if (o !== on) { on = o; if (o) { var r = document.querySelector('.yxr'); c.style.background = r ? getComputedStyle(r).getPropertyValue('--acc') : '#B9DA5F'; } c.classList.toggle('on', o); }
       }, { passive: true });
       document.addEventListener('mouseleave', function () { on = false; c.classList.remove('on'); });
     }
+    /* whole highlighted-project section opens the project */
+    document.addEventListener('click', function (e) {
+      var art = e.target.closest && e.target.closest('[data-hl]');
+      if (!art || e.target.closest('a,button')) return;
+      var l = art.querySelector('a.fr'); if (l) l.click();
+    });
     document.querySelectorAll('button.cpy').forEach(function (btn) {
       var lab = btn.querySelector('span') || btn, orig = lab.textContent, em = 'irenexu07@gmail.com', t = 0;
       function ok() { lab.textContent = 'Copied! ✓'; clearTimeout(t); t = setTimeout(function () { lab.textContent = orig; }, 1800); }
