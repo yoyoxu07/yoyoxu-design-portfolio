@@ -47,10 +47,10 @@ a{color:#202217;text-decoration:none}a:hover{color:#667930}
 .cd .txt{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 8px 6px}.cd .arr{font-size:22px;font-weight:700;transition:transform .3s}.cd:hover .arr{transform:translateX(6px)}
 .ttt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));aspect-ratio:1/1;width:100%;position:relative}.ttt .tttl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.ttt .tttl line{stroke:#202217;stroke-width:5px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .ttt .c{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;transition:background-color .25s}
-.ttt .c img{transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .25s}
-.ttt .c:hover{background:#F3EFE2}.ttt .c:hover img{transform:scale(1.12) rotate(-8deg)}
+.ttt .c img{transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .25s}
+.ttt .c:hover{z-index:1}.ttt .c:hover img{transform:scale(1.12) rotate(calc(var(--r,0deg) - 8deg))}
 .ttt .c.open img{opacity:0}.ttt .c.open:hover img{opacity:.35;transform:scale(1) rotate(0)}
-.ttt .c.taken:hover{background:transparent}.ttt .c.taken:hover img{transform:none}
+.ttt .c.taken:hover img{transform:none}
 .ttt .c.pop img{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
 .ttt .c.win{background:#B9DA5F !important}.ttt .c.lose{background:#A5B9F4 !important}
 .ttt .c:focus-visible{outline:3px solid #5970B0;outline-offset:-6px}
@@ -180,6 +180,7 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <nav id="hnav" class="hnav " style="grid-column: 7 / 13; justify-self: end; display: flex; align-items: center; gap: 4px; flex-wrap: nowrap">
 <a href="#work" data-goto="work" style="padding: 12px 14px; font-size: 15px; font-weight: 700">Highlight</a>
 <a href="work/" style="padding: 12px 14px; font-size: 15px; font-weight: 700">Work</a>
+<a href="video/" style="padding: 12px 14px; font-size: 15px; font-weight: 700">Video</a>
 <a href="#about" data-goto="about" style="padding: 12px 14px; font-size: 15px; font-weight: 700">About</a>
 <a class="bt bt-ink" href="#contact" data-goto="contact" style="margin-left: 8px; padding: 12px 20px; background: #202217; color: #FDFAF1; border-radius: 999px; font-size: 15px; font-weight: 700">Get in touch</a>
 </nav>
@@ -204,7 +205,7 @@ html.yx-intro-out #yx-intro{animation:yi-fade .5s ease forwards}
 <button data-i="1" type="button" class="c open" style="" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 70%; height: auto;"></button>
 <button data-i="2" type="button" class="c" style="" aria-label="Start a game here"><img src="assets/img/illustrations/star.svg" alt="" style="width: 72%; height: auto;"></button>
 <button data-i="3" type="button" class="c open" style="" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 70%; height: auto;"></button>
-<button data-i="4" type="button" class="c" style="" aria-label="Start a game here"><img src="assets/img/work/logo-sticker-lime.svg" alt="" style="width: 92%; height: auto; transform: rotate(-6deg)"></button>
+<button data-i="4" type="button" class="c" style="" aria-label="Start a game here"><img src="assets/img/work/logo-sticker-lime.svg" alt="" style="width: 92%; height: auto; --r: -6deg;"></button>
 <button data-i="5" type="button" class="c" style="" aria-label="Start a game here"><img src="assets/img/illustrations/chair.svg" alt="" style="width: 72%; height: auto;"></button>
 <button data-i="6" type="button" class="c" style="" aria-label="Start a game here"><img src="assets/img/illustrations/hand.svg" alt="" style="width: 78%; height: auto;"></button>
 <button data-i="7" type="button" class="c open" style="" aria-label="Start a game here"><img src="assets/img/illustrations/flower.svg" alt="" style="width: 70%; height: auto;"></button>
